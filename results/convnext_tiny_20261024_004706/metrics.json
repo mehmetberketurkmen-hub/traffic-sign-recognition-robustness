@@ -1,0 +1,7 @@
+{
+    "Model": "convnext_tiny",
+    "Accuracy": 96.87,
+    "Macro-F1": 92.32,
+    "Training Time (sec)": 1511.8,
+    "Inference Time (sec)": 19.84
+}

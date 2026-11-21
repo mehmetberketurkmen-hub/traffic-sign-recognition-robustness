@@ -1,0 +1,7 @@
+{
+    "Model": "resnet18",
+    "Accuracy": 97.64,
+    "Macro-F1": 93.25,
+    "Training Time (sec)": 414.73,
+    "Inference Time (sec)": 14.19
+}

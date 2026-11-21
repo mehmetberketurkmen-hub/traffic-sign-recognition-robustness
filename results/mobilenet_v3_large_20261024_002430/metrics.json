@@ -1,0 +1,7 @@
+{
+    "Model": "mobilenet_v3_large",
+    "Accuracy": 95.11,
+    "Macro-F1": 87.3,
+    "Training Time (sec)": 422.58,
+    "Inference Time (sec)": 11.51
+}

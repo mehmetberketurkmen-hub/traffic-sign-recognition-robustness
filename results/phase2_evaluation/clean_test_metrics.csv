@@ -1,0 +1,4 @@
+Model,Checkpoint,Clean_Accuracy,Clean_Macro_F1
+resnet18,results/resnet18_20261024_001719/model_weights.pth,96.56,94.74
+mobilenet_v3_large,results/mobilenet_v3_large_20261024_002430/model_weights.pth,92.81,88.31
+convnext_tiny,results/convnext_tiny_20261024_004706/model_weights.pth,95.43,92.77
