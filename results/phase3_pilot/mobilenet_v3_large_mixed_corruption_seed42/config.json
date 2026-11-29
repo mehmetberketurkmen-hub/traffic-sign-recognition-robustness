@@ -9,6 +9,7 @@
     "batch_size": 32,
     "optimizer": "Adam",
     "lr": 0.001,
+    "grad_clip_norm": 1.0,
     "loss": "CrossEntropy",
     "jsd_weight": null,
     "augmix_severity": null,
@@ -30,7 +31,8 @@
         4,
         5
     ],
+    "num_workers": 4,
     "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
     "torch_version": "2.5.1+cu121",
-    "timestamp": "2026-11-27 15:13:50"
+    "timestamp": "2026-11-30 02:18:42"
 }

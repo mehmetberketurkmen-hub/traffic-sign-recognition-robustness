@@ -1,0 +1,9 @@
+{
+    "Model": "mobilenet_v3_large",
+    "Strategy": "clean",
+    "Seed": 42,
+    "Clean_Val_Accuracy": 94.4,
+    "Clean_Val_Macro_F1": 90.41,
+    "Training_Time_Sec": 270.55,
+    "Inference_Time_Sec": 11.11
+}

@@ -31,36 +31,94 @@ DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 BATCH_SIZE = 64
 
 STRATEGIES = {
-    "clean_baseline": {
-        "weights": os.path.join(RESULTS_DIR, "mobilenet_v3_large_20261024_002430", "model_weights.pth"),
-        "metrics": os.path.join(RESULTS_DIR, "mobilenet_v3_large_20261024_002430", "metrics.json"),
-        "label": "Clean Baseline (Phase 1)",
+    "clean": {
+        "dir": os.path.join(PILOT_DIR, "mobilenet_v3_large_clean_seed42"),
+        "label": "Clean (Phase 3, Seed 42)",
         "color": "#d62728",
         "marker": "o",
     },
     "augmix": {
-        "weights": os.path.join(PILOT_DIR, "mobilenet_v3_large_augmix_seed42", "model_weights.pth"),
-        "metrics": os.path.join(PILOT_DIR, "mobilenet_v3_large_augmix_seed42", "metrics.json"),
+        "dir": os.path.join(PILOT_DIR, "mobilenet_v3_large_augmix_seed42"),
         "label": "AugMix + JSD (Seed 42)",
         "color": "#1f77b4",
         "marker": "s",
     },
     "mixed_corruption": {
-        "weights": os.path.join(PILOT_DIR, "mobilenet_v3_large_mixed_corruption_seed42", "model_weights.pth"),
-        "metrics": os.path.join(PILOT_DIR, "mobilenet_v3_large_mixed_corruption_seed42", "metrics.json"),
+        "dir": os.path.join(PILOT_DIR, "mobilenet_v3_large_mixed_corruption_seed42"),
         "label": "Mixed-Corruption (Seed 42)",
         "color": "#2ca02c",
         "marker": "^",
     },
 }
 
+SHARED_CONFIG_KEYS = [
+    "model",
+    "seed",
+    "split_seed",
+    "train_samples",
+    "val_samples",
+    "epochs",
+    "batch_size",
+    "optimizer",
+    "lr",
+    "grad_clip_norm",
+    "num_workers",
+]
 
-def load_training_time(metrics_path):
-    if not os.path.exists(metrics_path):
-        return None
-    with open(metrics_path, "r") as f:
-        data = json.load(f)
-    return data.get("Training_Time_Sec", data.get("Training Time (sec)"))
+
+def load_json(path):
+    with open(path, "r") as f:
+        return json.load(f)
+
+
+def verify_and_save_effective_settings(eval_dir):
+    rows = []
+    configs = {}
+    for strat_key, meta in STRATEGIES.items():
+        cfg_path = os.path.join(meta["dir"], "config.json")
+        if not os.path.exists(cfg_path):
+            raise FileNotFoundError(f"Missing config.json for {strat_key}: {cfg_path}")
+        cfg = load_json(cfg_path)
+        configs[strat_key] = cfg
+        rows.append({
+            "Strategy": strat_key,
+            "Model": cfg.get("model"),
+            "Seed": cfg.get("seed"),
+            "Split_Seed": cfg.get("split_seed"),
+            "Train_Samples": cfg.get("train_samples"),
+            "Val_Samples": cfg.get("val_samples"),
+            "Epochs": cfg.get("epochs"),
+            "Batch_Size": cfg.get("batch_size"),
+            "Optimizer": cfg.get("optimizer"),
+            "LR": cfg.get("lr"),
+            "Grad_Clip_Norm": cfg.get("grad_clip_norm"),
+            "Num_Workers": cfg.get("num_workers"),
+            "Loss": cfg.get("loss"),
+            "JSD_Weight": cfg.get("jsd_weight"),
+            "Clean_Prob": cfg.get("clean_prob"),
+        })
+
+    df_settings = pd.DataFrame(rows)
+    settings_path = os.path.join(eval_dir, "effective_settings_comparison.csv")
+    df_settings.to_csv(settings_path, index=False)
+
+    mismatches = []
+    for key in SHARED_CONFIG_KEYS:
+        vals = {strat: configs[strat].get(key) for strat in STRATEGIES}
+        if len(set(vals.values())) > 1:
+            mismatches.append((key, vals))
+
+    print("\n" + "-" * 75)
+    print("EFFECTIVE SETTINGS CONSISTENCY CHECK")
+    print("-" * 75)
+    print(df_settings.to_string(index=False))
+    if mismatches:
+        print("\n[WARNING] Configuration mismatches detected:")
+        for key, vals in mismatches:
+            print(f"  - {key}: {vals}")
+    else:
+        print("\n[OK] All shared training settings match identically across clean, augmix, and mixed_corruption.")
+    print("-" * 75)
 
 
 def evaluate_models_on_loader(models_dict, loader):
@@ -126,7 +184,7 @@ def plot_validation_comparison(df_clean, df_corr, output_path):
             ax.legend(loc="lower left", fontsize=9)
 
     plt.suptitle(
-        "Phase 3 Pilot (MobileNetV3-Large): Validation Robustness Comparison\n(Dashed lines = Clean Validation Accuracy)",
+        "Phase 3 Pilot (MobileNetV3-Large, Seed 42): Validation Robustness Comparison\n(Dashed lines = Clean Validation Accuracy)",
         fontsize=15,
         fontweight="bold",
         y=0.98,
@@ -141,10 +199,12 @@ def main():
     set_seed(42)
     start_all = time.time()
 
-    print(f"\n{'='*65}")
-    print("PHASE 3 PILOT: VALIDATION SET EVALUATION (MobileNetV3-Large)")
+    print(f"\n{'='*75}")
+    print("PHASE 3 PILOT (MATCHED SETTINGS): VALIDATION EVALUATION (MobileNetV3-Large)")
     print(f"Device: {DEVICE}")
-    print(f"{'='*65}")
+    print(f"{'='*75}")
+
+    verify_and_save_effective_settings(EVAL_DIR)
 
     full_train_data, _, val_indices = get_train_val_indices(DATA_DIR, split_seed=42)
     print(f"Validation set size: {len(val_indices)} images (Phase 1 exact split)")
@@ -154,22 +214,26 @@ def main():
     rel_checkpoints = {}
 
     for strat_key, meta in STRATEGIES.items():
-        if not os.path.exists(meta["weights"]):
-            raise FileNotFoundError(f"Missing checkpoint for {strat_key}: {meta['weights']}")
+        weights_path = os.path.join(meta["dir"], "model_weights.pth")
+        metrics_path = os.path.join(meta["dir"], "metrics.json")
+        if not os.path.exists(weights_path):
+            raise FileNotFoundError(f"Missing checkpoint for {strat_key}: {weights_path}")
+
         model = create_model("mobilenet_v3_large", num_classes=NUM_CLASSES, pretrained=False)
-        model.load_state_dict(torch.load(meta["weights"], map_location=DEVICE, weights_only=True))
+        model.load_state_dict(torch.load(weights_path, map_location=DEVICE, weights_only=True))
         model.to(DEVICE)
         model.eval()
+
         models_dict[strat_key] = model
-        train_times[strat_key] = load_training_time(meta["metrics"])
-        rel_checkpoints[strat_key] = os.path.relpath(meta["weights"], BASE_DIR).replace("\\", "/")
+        metrics_data = load_json(metrics_path)
+        train_times[strat_key] = metrics_data.get("Training_Time_Sec")
+        rel_checkpoints[strat_key] = os.path.relpath(weights_path, BASE_DIR).replace("\\", "/")
         print(f"Loaded [{strat_key}] from {rel_checkpoints[strat_key]}")
 
     clean_rows = []
     corr_rows = []
     per_strategy_preds = {k: [] for k in STRATEGIES}
 
-    # 1. Clean Validation Evaluation
     print("\nEvaluating on CLEAN validation set...")
     clean_dataset = CorruptedValGTSRB(full_train_data, val_indices, corruption_name=None)
     clean_loader = DataLoader(clean_dataset, batch_size=BATCH_SIZE, shuffle=False, num_workers=0)
@@ -197,7 +261,6 @@ def main():
                 "Predicted_Label": p_lbl,
             })
 
-    # 2. Corrupted Validation Evaluation (Single-pass across all 3 models!)
     print("\nEvaluating on CORRUPTED validation sets (4 corruptions x 5 severities)...")
     for c_name in CORRUPTIONS:
         for sev in SEVERITIES:
@@ -240,7 +303,6 @@ def main():
             os.path.join(EVAL_DIR, f"val_predictions_{strat_key}.csv"), index=False
         )
 
-    # 3. Build Summary Comparison Table
     summary_rows = []
     for strat_key in STRATEGIES:
         c_row = df_clean[df_clean["Strategy"] == strat_key].iloc[0]
@@ -270,7 +332,7 @@ def main():
     )
 
     print("\n" + "=" * 75)
-    print("PHASE 3 PILOT SUMMARY (VALIDATION SET)")
+    print("PHASE 3 PILOT SUMMARY (MATCHED SETTINGS — VALIDATION SET)")
     print("=" * 75)
     print(df_summary.to_string(index=False))
     print("=" * 75)

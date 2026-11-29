@@ -1,0 +1,31 @@
+{
+    "source_info": {
+        "torchvision_version": "0.20.1+cu121",
+        "dataset_class": "torchvision.datasets.GTSRB",
+        "download_urls_in_source": [
+            "https://sid.erda.dk/public/archives/daaeac0d7ce1152aea9b61d9f1e19370/"
+        ],
+        "archive_names_in_source": [
+            "GTSRB-Training_fixed.zip",
+            "GTSRB_Final_Test_GT.zip",
+            "GTSRB_Final_Test_Images.zip"
+        ]
+    },
+    "local_gtsrb_dir_entries": [
+        "GT-final_test.csv",
+        "GTSRB",
+        "GTSRB-Training_fixed.zip",
+        "GTSRB_Final_Test_GT.zip",
+        "GTSRB_Final_Test_Images.zip"
+    ],
+    "num_classes": 43,
+    "split_seed": 42,
+    "full_train_total": 26640,
+    "full_train_unique_tracks": 888,
+    "train_split_total": 21300,
+    "val_split_total": 5340,
+    "official_test_total": 12630,
+    "min_class_full_train": 150,
+    "max_class_full_train": 1500,
+    "note": "torchvision.datasets.GTSRB downloads GTSRB-Training_fixed.zip (26,640 training images) instead of GTSRB_Final_Training_Images.zip (39,209 training images)."
+}

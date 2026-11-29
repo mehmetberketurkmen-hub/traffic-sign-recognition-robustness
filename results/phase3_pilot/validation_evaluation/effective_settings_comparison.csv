@@ -1,0 +1,4 @@
+Strategy,Model,Seed,Split_Seed,Train_Samples,Val_Samples,Epochs,Batch_Size,Optimizer,LR,Grad_Clip_Norm,Num_Workers,Loss,JSD_Weight,Clean_Prob
+clean,mobilenet_v3_large,42,42,21300,5340,5,32,Adam,0.001,1.0,4,CrossEntropy,,
+augmix,mobilenet_v3_large,42,42,21300,5340,5,32,Adam,0.001,1.0,4,CrossEntropy + JSD,12.0,
+mixed_corruption,mobilenet_v3_large,42,42,21300,5340,5,32,Adam,0.001,1.0,4,CrossEntropy,,0.5
