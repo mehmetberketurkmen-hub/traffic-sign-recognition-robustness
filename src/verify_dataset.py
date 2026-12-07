@@ -4,6 +4,13 @@ import os
 import re
 from collections import Counter, defaultdict
 
+import numpy as np
+
+if not hasattr(np, "float_"):
+    np.float_ = np.float64
+if not hasattr(np, "int_"):
+    np.int_ = np.int64
+
 import pandas as pd
 import torchvision
 from torchvision.datasets import GTSRB

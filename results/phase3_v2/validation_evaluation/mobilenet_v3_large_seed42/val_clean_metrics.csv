@@ -1,0 +1,4 @@
+Model,Strategy,Checkpoint,Training_Time_Sec,Accuracy,Macro-F1
+mobilenet_v3_large,clean,results/phase3_v2/runs/mobilenet_v3_large_clean_seed42/model_weights.pth,383.56,95.93,94.6
+mobilenet_v3_large,augmix,results/phase3_v2/runs/mobilenet_v3_large_augmix_seed42/model_weights.pth,1225.91,98.39,97.03
+mobilenet_v3_large,mixed_corruption,results/phase3_v2/runs/mobilenet_v3_large_mixed_corruption_seed42/model_weights.pth,383.73,98.51,97.28

@@ -1,10 +1,16 @@
-torch
-torchvision
-numpy
-pandas
-matplotlib
-seaborn
-scikit-learn
-imagecorruptions
-tqdm
-Pillow
+# Versions of the working environment (Python 3.11, Windows, RTX 4050 Laptop GPU).
+# torch/torchvision are the CUDA 12.1 builds:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1
+torchvision==0.20.1
+numpy==2.4.6
+pandas==3.1.0
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.9.1
+imagecorruptions==1.1.2
+tqdm==4.70.1
+Pillow==12.3.0
+scipy==1.17.1
+scikit-image==0.26.0
+opencv-python==5.0.0.93

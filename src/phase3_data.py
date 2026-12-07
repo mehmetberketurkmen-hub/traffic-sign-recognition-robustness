@@ -1,5 +1,9 @@
+import csv
+import hashlib
 import os
+import platform
 import random
+import subprocess
 from collections import defaultdict
 
 import numpy as np
@@ -24,6 +28,20 @@ NUM_CLASSES = 43
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]
 
+BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+# v1: torchvision GTSRB-Training_fixed.zip (26,640 images), in-code track split (Phase 3 pilot).
+DATA_DIR_V1 = os.path.join(BASE_DIR, "data")
+# v2: official GTSRB_Final_Training_Images.zip (39,209 images), kept in its own folder.
+# The two training archives are never merged.
+DATA_DIR_V2 = os.path.join(BASE_DIR, "data", "gtsrb_official")
+V2_IMAGES_SUBDIR = os.path.join("GTSRB", "Final_Training", "Images")
+SPLIT_V2_CSV = os.path.join(BASE_DIR, "results", "phase3_v2", "split", "split_v2.csv")
+SPLIT_V2_SHA256 = os.path.join(BASE_DIR, "results", "phase3_v2", "split", "split_v2.sha256")
+PILOT_V1_DIR = os.path.join(BASE_DIR, "results", "phase3_pilot")
+
+DATA_VERSIONS = ["v1", "v2"]
+
 
 def set_seed(seed=42):
     random.seed(seed)
@@ -31,6 +49,65 @@ def set_seed(seed=42):
     torch.manual_seed(seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
+
+
+def configure_cudnn_determinism():
+    """Phase 3 v2 protocol: fixed for every run (all 45 runs use the same flags)."""
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+    return {
+        "cudnn_deterministic": torch.backends.cudnn.deterministic,
+        "cudnn_benchmark": torch.backends.cudnn.benchmark,
+    }
+
+
+def sha256_of_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def is_inside(path, parent):
+    path = os.path.normcase(os.path.abspath(path))
+    parent = os.path.normcase(os.path.abspath(parent))
+    return path == parent or path.startswith(parent + os.sep)
+
+
+def get_run_environment():
+    """Library versions and git state recorded in every config.json."""
+    import importlib.metadata as md
+
+    def ver(pkg):
+        try:
+            return md.version(pkg)
+        except md.PackageNotFoundError:
+            return None
+
+    def git(*args):
+        try:
+            out = subprocess.run(
+                ["git", *args], cwd=BASE_DIR, capture_output=True, text=True, check=True
+            )
+            return out.stdout.strip()
+        except Exception:
+            return None
+
+    status = git("status", "--porcelain", "--untracked-files=no")
+    return {
+        "python_version": platform.python_version(),
+        "torch_version": torch.__version__,
+        "torchvision_version": ver("torchvision"),
+        "numpy_version": np.__version__,
+        "imagecorruptions_version": ver("imagecorruptions"),
+        "scikit_learn_version": ver("scikit-learn"),
+        "pillow_version": ver("Pillow"),
+        "cuda_version": torch.version.cuda,
+        "cudnn_version": torch.backends.cudnn.version(),
+        "git_commit": git("rev-parse", "HEAD"),
+        "git_tracked_changes": None if status is None else bool(status),
+    }
 
 
 def get_base_transforms():
@@ -67,6 +144,83 @@ def get_train_val_indices(data_dir, split_seed=42):
         val_indices.extend(track_images)
 
     return full_train_data, train_indices, val_indices
+
+
+class OfficialGTSRBTrain(Dataset):
+    """Official GTSRB training images (GTSRB_Final_Training_Images.zip), listed by the split file.
+
+    samples: list of (relative_path, class_id). Paths are relative to the v2 Images folder,
+    e.g. "00014/00003_00012.ppm". Returns (PIL RGB image, class_id) like torchvision's GTSRB.
+    """
+
+    def __init__(self, data_root, samples):
+        self.images_dir = os.path.join(data_root, V2_IMAGES_SUBDIR)
+        self._samples = [(os.path.join(self.images_dir, rel), label) for rel, label in samples]
+
+    def __len__(self):
+        return len(self._samples)
+
+    def __getitem__(self, idx):
+        path, label = self._samples[idx]
+        with Image.open(path) as img:
+            img = img.convert("RGB")
+        return img, label
+
+
+def read_split_csv(split_csv):
+    with open(split_csv, "r", newline="") as f:
+        rows = list(csv.DictReader(f))
+    expected = {"rel_path", "class_id", "track_id", "split"}
+    if not rows or not expected.issubset(rows[0].keys()):
+        raise ValueError(f"Split file {split_csv} must have columns {sorted(expected)}")
+    return rows
+
+
+def load_split_v2(split_csv=SPLIT_V2_CSV, data_root=DATA_DIR_V2, sha256_file=SPLIT_V2_SHA256):
+    """Reads the fixed v2 split file. The split is never recomputed here."""
+    if not os.path.isfile(split_csv):
+        raise FileNotFoundError(f"Split file not found: {split_csv} (run src/make_split_v2.py once)")
+
+    split_hash = sha256_of_file(split_csv)
+    if sha256_file and os.path.isfile(sha256_file):
+        with open(sha256_file, "r") as f:
+            recorded = f.read().split()[0].strip()
+        if recorded != split_hash:
+            raise RuntimeError(
+                f"Split hash mismatch: {split_csv} is {split_hash}, {sha256_file} records {recorded}"
+            )
+
+    rows = read_split_csv(split_csv)
+    samples = [(r["rel_path"], int(r["class_id"])) for r in rows]
+    train_indices = [i for i, r in enumerate(rows) if r["split"] == "train"]
+    val_indices = [i for i, r in enumerate(rows) if r["split"] == "val"]
+    if len(train_indices) + len(val_indices) != len(rows):
+        raise ValueError("Split file contains rows that are neither 'train' nor 'val'")
+
+    dataset = OfficialGTSRBTrain(data_root, samples)
+    split_info = {
+        "data_version": "v2",
+        "data_root": os.path.relpath(data_root, BASE_DIR).replace("\\", "/"),
+        "split_file": os.path.relpath(split_csv, BASE_DIR).replace("\\", "/"),
+        "split_sha256": split_hash,
+    }
+    return dataset, train_indices, val_indices, split_info
+
+
+def get_data(data_version, split_seed=42):
+    """Returns (base_dataset, train_indices, val_indices, split_info) for v1 or v2."""
+    if data_version == "v1":
+        dataset, train_indices, val_indices = get_train_val_indices(DATA_DIR_V1, split_seed=split_seed)
+        split_info = {
+            "data_version": "v1",
+            "data_root": "data",
+            "split_file": None,
+            "split_sha256": None,
+        }
+        return dataset, train_indices, val_indices, split_info
+    if data_version == "v2":
+        return load_split_v2()
+    raise ValueError(f"Unknown data version: {data_version}")
 
 
 def create_model(model_name, num_classes=NUM_CLASSES, pretrained=True):

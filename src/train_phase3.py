@@ -3,10 +3,17 @@ import json
 import math
 import os
 import random
+import sys
 import time
 from datetime import datetime
 
 import numpy as np
+
+if not hasattr(np, "float_"):
+    np.float_ = np.float64
+if not hasattr(np, "int_"):
+    np.int_ = np.int64
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -22,14 +29,19 @@ from phase3_data import (
     AugMixGTSRBSubset,
     CleanGTSRBSubset,
     MixedCorruptionGTSRBSubset,
+    BASE_DIR,
+    DATA_VERSIONS,
+    PILOT_V1_DIR,
+    configure_cudnn_determinism,
     create_model,
-    get_train_val_indices,
+    get_data,
+    get_run_environment,
+    is_inside,
     set_seed,
 )
 
-BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-DATA_DIR = os.path.join(BASE_DIR, "data")
-DEFAULT_OUT_DIR = os.path.join(BASE_DIR, "results", "phase3_pilot")
+DEFAULT_OUT_DIR = os.path.join(BASE_DIR, "results", "phase3_v2", "runs")
+F1_LABELS = list(range(NUM_CLASSES))
 
 
 def seed_worker(worker_id):
@@ -53,8 +65,8 @@ def evaluate_clean_val(model, val_loader, device):
     infer_time = time.time() - infer_start
 
     acc = accuracy_score(all_labels, all_preds)
-    macro_f1 = f1_score(all_labels, all_preds, average="macro")
-    cm = confusion_matrix(all_labels, all_preds)
+    macro_f1 = f1_score(all_labels, all_preds, average="macro", labels=F1_LABELS, zero_division=0)
+    cm = confusion_matrix(all_labels, all_preds, labels=F1_LABELS)
     return acc, macro_f1, infer_time, cm
 
 
@@ -91,22 +103,36 @@ def compute_augmix_loss(model, views, labels, criterion, jsd_weight, device):
     return total_loss, ce_loss.item(), jsd_loss.item()
 
 
+def prepare_save_dir(output_dir, run_name):
+    """Refuses to write into the v1 pilot folder or into an existing run folder."""
+    save_dir = os.path.join(os.path.abspath(output_dir), run_name)
+    if is_inside(save_dir, PILOT_V1_DIR):
+        sys.exit(f"[ABORT] {save_dir} is inside the v1 pilot folder {PILOT_V1_DIR}; v1 results are read-only.")
+    if os.path.exists(save_dir):
+        sys.exit(f"[ABORT] Output folder already exists: {save_dir}. Remove or rename it explicitly before re-running.")
+    os.makedirs(save_dir)
+    return save_dir
+
+
 def train(args):
+    if args.data_version == "v2" and args.split_seed != 42:
+        sys.exit("[ABORT] v2 uses the fixed split file (created with split_seed=42); --split-seed cannot change it.")
+
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     set_seed(args.seed)
+    cudnn_flags = configure_cudnn_determinism()
 
     run_name = f"{args.model}_{args.strategy}_seed{args.seed}"
-    save_dir = os.path.join(args.output_dir, run_name)
-    os.makedirs(save_dir, exist_ok=True)
+    save_dir = prepare_save_dir(args.output_dir, run_name)
 
     print(f"\n{'='*60}")
-    print(f"[PHASE 3 TRAINING] {run_name}")
+    print(f"[PHASE 3 TRAINING] {run_name} (data {args.data_version})")
     print(f"Device: {device} ({torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'})")
     print(f"Save Dir: {save_dir}")
     print(f"{'='*60}")
 
-    full_train_data, train_indices, val_indices = get_train_val_indices(
-        DATA_DIR, split_seed=args.split_seed
+    full_train_data, train_indices, val_indices, split_info = get_data(
+        args.data_version, split_seed=args.split_seed
     )
 
     if args.strategy == "clean":
@@ -163,6 +189,10 @@ def train(args):
         "model": args.model,
         "strategy": args.strategy,
         "seed": args.seed,
+        "data_version": split_info["data_version"],
+        "data_root": split_info["data_root"],
+        "split_file": split_info["split_file"],
+        "split_sha256": split_info["split_sha256"],
         "split_seed": args.split_seed,
         "train_samples": len(train_indices),
         "val_samples": len(val_indices),
@@ -183,9 +213,12 @@ def train(args):
         "mixed_severities": SEVERITIES if args.strategy == "mixed_corruption" else None,
         "num_workers": args.num_workers,
         "device": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU",
-        "torch_version": torch.__version__,
+        "cudnn_deterministic": cudnn_flags["cudnn_deterministic"],
+        "cudnn_benchmark": cudnn_flags["cudnn_benchmark"],
+        "macro_f1_labels": f"0..{NUM_CLASSES - 1} (fixed {NUM_CLASSES} labels)",
         "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
+    config.update(get_run_environment())
 
     with open(os.path.join(save_dir, "config.json"), "w") as f:
         json.dump(config, f, indent=4)
@@ -292,6 +325,7 @@ def parse_args():
         choices=["clean", "augmix", "mixed_corruption"],
     )
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--data-version", type=str, default="v2", choices=DATA_VERSIONS)
     parser.add_argument("--split-seed", type=int, default=42)
     parser.add_argument("--epochs", type=int, default=5)
     parser.add_argument("--batch-size", type=int, default=32)
@@ -303,7 +337,7 @@ def parse_args():
     parser.add_argument("--augmix-depth", type=int, default=-1)
     parser.add_argument("--augmix-alpha", type=float, default=1.0)
     parser.add_argument("--clean-prob", type=float, default=0.5)
-    parser.add_argument("--num-workers", type=int, default=0)
+    parser.add_argument("--num-workers", type=int, default=4)
     parser.add_argument("--output-dir", type=str, default=DEFAULT_OUT_DIR)
     return parser.parse_args()
 

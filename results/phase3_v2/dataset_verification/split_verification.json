@@ -1,0 +1,106 @@
+{
+    "all_checks_passed": true,
+    "split_sha256": "cae3c7b9f05545f2666345eca57c6c2f8ffe37f940f9736d26157bf2e20c5a43",
+    "checks": [
+        {
+            "check": "split_sha256_matches_recorded",
+            "passed": true,
+            "detail": {
+                "file": "cae3c7b9f05545f2666345eca57c6c2f8ffe37f940f9736d26157bf2e20c5a43",
+                "recorded": "cae3c7b9f05545f2666345eca57c6c2f8ffe37f940f9736d26157bf2e20c5a43"
+            }
+        },
+        {
+            "check": "total_images_39209",
+            "passed": true,
+            "detail": 39209
+        },
+        {
+            "check": "loader_counts_match_file",
+            "passed": true,
+            "detail": {
+                "dataset": 39209,
+                "train": 31379,
+                "val": 7830
+            }
+        },
+        {
+            "check": "classes_0_to_42",
+            "passed": true,
+            "detail": 43
+        },
+        {
+            "check": "split_values_train_or_val",
+            "passed": true,
+            "detail": [
+                "train",
+                "val"
+            ]
+        },
+        {
+            "check": "every_class_in_train",
+            "passed": true,
+            "detail": {
+                "missing": []
+            }
+        },
+        {
+            "check": "every_class_in_val",
+            "passed": true,
+            "detail": {
+                "missing": []
+            }
+        },
+        {
+            "check": "no_track_in_both_train_and_val",
+            "passed": true,
+            "detail": {
+                "shared_tracks": []
+            }
+        },
+        {
+            "check": "no_duplicate_files",
+            "passed": true,
+            "detail": {
+                "duplicates": []
+            }
+        },
+        {
+            "check": "class_and_track_ids_match_paths",
+            "passed": true,
+            "detail": {
+                "mismatches": []
+            }
+        },
+        {
+            "check": "split_files_exist_on_disk",
+            "passed": true,
+            "detail": {
+                "missing": []
+            }
+        },
+        {
+            "check": "all_disk_images_in_split",
+            "passed": true,
+            "detail": {
+                "extra": []
+            }
+        },
+        {
+            "check": "all_paths_inside_gtsrb_official",
+            "passed": true,
+            "detail": {
+                "images_dir": "data/gtsrb_official/GTSRB/Final_Training/Images",
+                "outside": []
+            }
+        },
+        {
+            "check": "zip_sha256_matches_recorded",
+            "passed": true,
+            "detail": {
+                "file": "d32ac4b5fa9a1cbd1994768413902e8193599d9434cf0a8eb9cfd00a6d3a290c",
+                "recorded": "d32ac4b5fa9a1cbd1994768413902e8193599d9434cf0a8eb9cfd00a6d3a290c"
+            }
+        }
+    ]
+}
