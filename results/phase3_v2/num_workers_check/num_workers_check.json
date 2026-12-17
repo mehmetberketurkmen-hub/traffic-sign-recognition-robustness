@@ -1,0 +1,120 @@
+{
+  "created_at": "2026-12-16T07:49:32",
+  "checkpoint": "convnext_tiny_augmix_seed42",
+  "compared": "num_workers 0 vs 4",
+  "batch_size": 64,
+  "images_per_condition": 512,
+  "image_selection": "every 15th image of the v2 validation split (local index), first 512",
+  "conditions": [
+    "clean",
+    "gaussian_noise_s3",
+    "gaussian_noise_s5",
+    "motion_blur_s3",
+    "motion_blur_s5",
+    "fog_s3",
+    "fog_s5",
+    "brightness_s3",
+    "brightness_s5"
+  ],
+  "split_sha256": "cae3c7b9f05545f2666345eca57c6c2f8ffe37f940f9736d26157bf2e20c5a43",
+  "runtime_sec": 226.8,
+  "results": [
+    {
+      "condition": "clean",
+      "images": 512,
+      "inputs_bitwise_equal": true,
+      "inputs_max_abs_diff": 0.0,
+      "logits_bitwise_equal": true,
+      "logits_max_abs_diff": 0.0,
+      "predictions_equal": true
+    },
+    {
+      "condition": "gaussian_noise_s3",
+      "images": 512,
+      "inputs_bitwise_equal": true,
+      "inputs_max_abs_diff": 0.0,
+      "logits_bitwise_equal": true,
+      "logits_max_abs_diff": 0.0,
+      "predictions_equal": true
+    },
+    {
+      "condition": "gaussian_noise_s5",
+      "images": 512,
+      "inputs_bitwise_equal": true,
+      "inputs_max_abs_diff": 0.0,
+      "logits_bitwise_equal": true,
+      "logits_max_abs_diff": 0.0,
+      "predictions_equal": true
+    },
+    {
+      "condition": "motion_blur_s3",
+      "images": 512,
+      "inputs_bitwise_equal": true,
+      "inputs_max_abs_diff": 0.0,
+      "logits_bitwise_equal": true,
+      "logits_max_abs_diff": 0.0,
+      "predictions_equal": true
+    },
+    {
+      "condition": "motion_blur_s5",
+      "images": 512,
+      "inputs_bitwise_equal": true,
+      "inputs_max_abs_diff": 0.0,
+      "logits_bitwise_equal": true,
+      "logits_max_abs_diff": 0.0,
+      "predictions_equal": true
+    },
+    {
+      "condition": "fog_s3",
+      "images": 512,
+      "inputs_bitwise_equal": true,
+      "inputs_max_abs_diff": 0.0,
+      "logits_bitwise_equal": true,
+      "logits_max_abs_diff": 0.0,
+      "predictions_equal": true
+    },
+    {
+      "condition": "fog_s5",
+      "images": 512,
+      "inputs_bitwise_equal": true,
+      "inputs_max_abs_diff": 0.0,
+      "logits_bitwise_equal": true,
+      "logits_max_abs_diff": 0.0,
+      "predictions_equal": true
+    },
+    {
+      "condition": "brightness_s3",
+      "images": 512,
+      "inputs_bitwise_equal": true,
+      "inputs_max_abs_diff": 0.0,
+      "logits_bitwise_equal": true,
+      "logits_max_abs_diff": 0.0,
+      "predictions_equal": true
+    },
+    {
+      "condition": "brightness_s5",
+      "images": 512,
+      "inputs_bitwise_equal": true,
+      "inputs_max_abs_diff": 0.0,
+      "logits_bitwise_equal": true,
+      "logits_max_abs_diff": 0.0,
+      "predictions_equal": true
+    }
+  ],
+  "PASS": true,
+  "cudnn_deterministic": true,
+  "cudnn_benchmark": false,
+  "environment": {
+    "python_version": "3.11.9",
+    "torch_version": "2.5.1+cu121",
+    "torchvision_version": "0.20.1+cu121",
+    "numpy_version": "2.4.6",
+    "imagecorruptions_version": "1.1.2",
+    "scikit_learn_version": "1.9.1",
+    "pillow_version": "12.3.0",
+    "cuda_version": "12.1",
+    "cudnn_version": 90100,
+    "git_commit": "635baa1c6d1b4a3193224ab1f7fb4a61ec58bd95",
+    "git_tracked_changes": true
+  }
+}

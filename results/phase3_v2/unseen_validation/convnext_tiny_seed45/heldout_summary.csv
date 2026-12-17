@@ -1,0 +1,4 @@
+Model,Seed,Strategy,Mean_HeldOut_Acc,Mean_HeldOut_Macro_F1,Min_Condition_Acc
+convnext_tiny,45,augmix,90.65305333333332,88.58117999999999,66.7433
+convnext_tiny,45,clean,90.10642,88.53956,63.7676
+convnext_tiny,45,mixed_corruption,94.93400666666666,93.68255333333333,80.447

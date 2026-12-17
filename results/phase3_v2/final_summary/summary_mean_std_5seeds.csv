@@ -1,0 +1,10 @@
+Model,Strategy,N_Seeds,Clean_Val_Acc_mean,Clean_Val_Acc_std,Clean_Val_Macro_F1_mean,Clean_Val_Macro_F1_std,Seen_mCA_mean,Seen_mCA_std,Seen_Mean_Macro_F1_mean,Seen_Mean_Macro_F1_std,Unseen_Acc_mean,Unseen_Acc_std,Unseen_Macro_F1_mean,Unseen_Macro_F1_std,Unseen_Min_Cond_Acc_mean,Unseen_Min_Cond_Acc_std,Train_Time_Sec_mean,Train_Time_Sec_std
+resnet18,clean,5,97.8,0.75,96.72,0.99,84.86,2.08,82.88,2.87,84.28,1.78,82.83,2.7,42.37,2.77,423.78,6.04
+resnet18,augmix,5,98.61,0.36,97.74,0.56,82.46,1.41,80.94,1.62,82.67,1.89,81.58,1.79,37.97,5.75,1230.21,6.71
+resnet18,mixed_corruption,5,98.4,0.62,97.44,1.04,94.71,0.54,92.82,0.84,90.78,0.5,88.56,0.88,63.38,1.05,430.39,2.35
+mobilenet_v3_large,clean,5,96.79,1.45,95.39,1.79,61.8,3.82,59.53,3.47,72.55,4.84,71.16,4.26,25.99,9.5,383.6,2.86
+mobilenet_v3_large,augmix,5,97.99,0.66,96.64,0.67,68.31,1.7,64.89,1.62,79.63,1.91,76.8,1.84,35.5,2.35,1234.37,9.62
+mobilenet_v3_large,mixed_corruption,5,98.21,0.35,97.14,0.51,93.38,0.62,91.31,0.8,91.01,1.06,88.15,1.59,68.85,3.78,401.41,13.4
+convnext_tiny,clean,5,98.66,0.18,97.97,0.55,84.89,0.87,82.79,1.19,89.74,0.63,88.24,1.11,62.07,1.81,1995.74,3.05
+convnext_tiny,augmix,5,98.93,0.2,98.46,0.47,84.93,0.62,82.72,0.41,90.06,0.78,88.43,0.46,65.67,2.71,8983.61,342.63
+convnext_tiny,mixed_corruption,5,98.45,0.76,97.96,1.08,94.29,1.78,92.88,2.3,93.58,1.29,92.05,1.49,77.99,4.57,1997.28,2.07

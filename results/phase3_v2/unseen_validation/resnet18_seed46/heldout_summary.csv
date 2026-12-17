@@ -1,0 +1,4 @@
+Model,Seed,Strategy,Mean_HeldOut_Acc,Mean_HeldOut_Macro_F1,Min_Condition_Acc
+resnet18,46,augmix,81.69774666666667,81.01986000000001,36.8455
+resnet18,46,clean,85.93528666666666,85.19757333333334,43.2439
+resnet18,46,mixed_corruption,90.75096,88.35822666666667,61.6858

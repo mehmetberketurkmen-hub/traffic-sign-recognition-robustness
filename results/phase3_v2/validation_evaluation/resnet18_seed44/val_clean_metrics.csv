@@ -1,0 +1,4 @@
+Model,Strategy,Checkpoint,Training_Time_Sec,Accuracy,Macro-F1
+resnet18,clean,results/phase3_v2/runs/resnet18_clean_seed44/model_weights.pth,428.13,97.64,96.1
+resnet18,augmix,results/phase3_v2/runs/resnet18_augmix_seed44/model_weights.pth,1235.16,98.72,97.96
+resnet18,mixed_corruption,results/phase3_v2/runs/resnet18_mixed_corruption_seed44/model_weights.pth,431.1,98.71,97.38

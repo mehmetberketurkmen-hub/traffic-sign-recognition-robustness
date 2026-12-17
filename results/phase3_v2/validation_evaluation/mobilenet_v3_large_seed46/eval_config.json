@@ -1,0 +1,51 @@
+{
+    "model": "mobilenet_v3_large",
+    "seed": 46,
+    "strategies": [
+        "clean",
+        "augmix",
+        "mixed_corruption"
+    ],
+    "runs_dir": "results/phase3_v2/runs",
+    "checkpoints": {
+        "clean": "results/phase3_v2/runs/mobilenet_v3_large_clean_seed46/model_weights.pth",
+        "augmix": "results/phase3_v2/runs/mobilenet_v3_large_augmix_seed46/model_weights.pth",
+        "mixed_corruption": "results/phase3_v2/runs/mobilenet_v3_large_mixed_corruption_seed46/model_weights.pth"
+    },
+    "val_samples": 7830,
+    "corruptions": [
+        "gaussian_noise",
+        "motion_blur",
+        "fog",
+        "brightness"
+    ],
+    "severities": [
+        1,
+        2,
+        3,
+        4,
+        5
+    ],
+    "corruption_seed_formula": "42 + idx + N * (5 * corruption_index + severity - 1), N = val size",
+    "macro_f1_labels": "fixed 0..42",
+    "eval_batch_size": 64,
+    "eval_num_workers": 4,
+    "eval_time_min": 19.16,
+    "data_version": "v2",
+    "data_root": "data/gtsrb_official",
+    "split_file": "results/phase3_v2/split/split_v2.csv",
+    "split_sha256": "cae3c7b9f05545f2666345eca57c6c2f8ffe37f940f9736d26157bf2e20c5a43",
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "python_version": "3.11.9",
+    "torch_version": "2.5.1+cu121",
+    "torchvision_version": "0.20.1+cu121",
+    "numpy_version": "2.4.6",
+    "imagecorruptions_version": "1.1.2",
+    "scikit_learn_version": "1.9.1",
+    "pillow_version": "12.3.0",
+    "cuda_version": "12.1",
+    "cudnn_version": 90100,
+    "git_commit": "635baa1c6d1b4a3193224ab1f7fb4a61ec58bd95",
+    "git_tracked_changes": false
+}

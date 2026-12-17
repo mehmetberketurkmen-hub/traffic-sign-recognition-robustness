@@ -1,0 +1,4 @@
+Strategy,Training_Time_Sec,Clean_Val_Acc,Clean_Val_Macro_F1,Gaussian_Noise_Avg_Acc,Gaussian_Noise_Avg_F1,Motion_Blur_Avg_Acc,Fog_Avg_Acc,Fog_Avg_F1,Brightness_Avg_Acc,mCA_Val,Mean_Corruption_Macro_F1_Val
+clean,1990.91,98.4,97.87,76.42,74.27,97.35,67.19,63.05,95.53,84.12,82.24
+augmix,9111.99,98.89,98.47,73.75,69.1,98.37,73.72,68.07,97.3,85.78,82.77
+mixed_corruption,1995.31,99.02,98.72,96.33,95.36,98.6,90.64,88.24,97.94,95.88,94.84

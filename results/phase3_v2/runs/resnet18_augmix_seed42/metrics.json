@@ -1,0 +1,9 @@
+{
+    "Model": "resnet18",
+    "Strategy": "augmix",
+    "Seed": 42,
+    "Clean_Val_Accuracy": 98.31,
+    "Clean_Val_Macro_F1": 97.02,
+    "Training_Time_Sec": 1220.86,
+    "Inference_Time_Sec": 18.43
+}

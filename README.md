@@ -74,6 +74,13 @@ Running `src/verify_reproducibility.py` confirms:
 
 ---
 
+## Phase 3 v2 Result Files: Notes
+
+- `results/phase3_v2/validation_evaluation/convnext_tiny_seed4x/` (seeds 42–46) are earlier ConvNeXt-Tiny evaluations made before the AugMix runs were available. They are superseded by the matching `convnext_tiny_seed4x_3strategies/` folders, which cover all three strategies.
+- Large prediction files are not in the repository: `heldout_per_image_predictions.csv` (under `results/phase3_v2/unseen_validation/`) and `val_predictions_*.csv` (under `results/phase3_v2/validation_evaluation/`). They are stored on Google Drive: <!-- Drive link to be added -->
+
+---
+
 ## Repository Structure
 
 ```text

@@ -1,0 +1,9 @@
+{
+    "Model": "resnet18",
+    "Strategy": "clean",
+    "Seed": 42,
+    "Clean_Val_Accuracy": 97.88,
+    "Clean_Val_Macro_F1": 96.83,
+    "Training_Time_Sec": 414.54,
+    "Inference_Time_Sec": 13.56
+}

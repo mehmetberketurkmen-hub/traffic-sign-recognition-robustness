@@ -1,0 +1,4 @@
+Model,Strategy,Checkpoint,Training_Time_Sec,Accuracy,Macro-F1
+convnext_tiny,clean,results/phase3_v2/runs/convnext_tiny_clean_seed44/model_weights.pth,1996.69,98.7,98.26
+convnext_tiny,augmix,results/phase3_v2/runs/convnext_tiny_augmix_seed44/model_weights.pth,9305.04,99.25,98.9
+convnext_tiny,mixed_corruption,results/phase3_v2/runs/convnext_tiny_mixed_corruption_seed44/model_weights.pth,1998.29,98.2,98.22

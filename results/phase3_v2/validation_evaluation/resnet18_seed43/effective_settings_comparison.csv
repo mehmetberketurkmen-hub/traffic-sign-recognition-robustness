@@ -1,0 +1,4 @@
+Strategy,Model,Seed,Data_Version,Split_SHA256,Split_Seed,Train_Samples,Val_Samples,Epochs,Batch_Size,Optimizer,LR,Grad_Clip_Norm,Num_Workers,Cudnn_Deterministic,Cudnn_Benchmark,Loss,JSD_Weight,Clean_Prob
+clean,resnet18,43,v2,cae3c7b9f05545f2666345eca57c6c2f8ffe37f940f9736d26157bf2e20c5a43,42,31379,7830,5,32,Adam,0.001,1.0,4,True,False,CrossEntropy,,
+augmix,resnet18,43,v2,cae3c7b9f05545f2666345eca57c6c2f8ffe37f940f9736d26157bf2e20c5a43,42,31379,7830,5,32,Adam,0.001,1.0,4,True,False,CrossEntropy + JSD,12.0,
+mixed_corruption,resnet18,43,v2,cae3c7b9f05545f2666345eca57c6c2f8ffe37f940f9736d26157bf2e20c5a43,42,31379,7830,5,32,Adam,0.001,1.0,4,True,False,CrossEntropy,,0.5

@@ -1,0 +1,4 @@
+Model,Seed,Strategy,Mean_HeldOut_Acc,Mean_HeldOut_Macro_F1,Min_Condition_Acc
+mobilenet_v3_large,42,augmix,78.41124666666666,76.49458,35.4662
+mobilenet_v3_large,42,clean,69.97871333333333,68.1901,23.3461
+mobilenet_v3_large,42,mixed_corruption,90.87696666666668,87.72336666666666,66.2452

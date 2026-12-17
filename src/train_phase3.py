@@ -39,6 +39,12 @@ from phase3_data import (
     is_inside,
     set_seed,
 )
+from convnext_augmix_checkpoint import (
+    ACTIVATION_CHECKPOINTING_GRANULARITY,
+    ACTIVATION_CHECKPOINTING_TAG,
+    forward_convnext_augmix,
+    uses_activation_checkpointing,
+)
 
 DEFAULT_OUT_DIR = os.path.join(BASE_DIR, "results", "phase3_v2", "runs")
 F1_LABELS = list(range(NUM_CLASSES))
@@ -70,12 +76,16 @@ def evaluate_clean_val(model, val_loader, device):
     return acc, macro_f1, infer_time, cm
 
 
-def compute_augmix_loss(model, views, labels, criterion, jsd_weight, device):
+def compute_augmix_loss(model, views, labels, criterion, jsd_weight, device, checkpoint_enabled=False):
     clean_x, aug1_x, aug2_x = views
     images_all = torch.cat([clean_x, aug1_x, aug2_x], dim=0).to(device)
     labels = labels.to(device)
 
-    logits_all = model(images_all)
+    if checkpoint_enabled:
+        # Gated by the caller: ConvNeXt-Tiny + AugMix only (same computation, less activation memory).
+        logits_all = forward_convnext_augmix(model, images_all, checkpoint_enabled=True)
+    else:
+        logits_all = model(images_all)
     logits_clean, logits_aug1, logits_aug2 = torch.split(logits_all, clean_x.size(0))
 
     ce_loss = criterion(logits_clean, labels)
@@ -184,6 +194,7 @@ def train(args):
     model = create_model(args.model, num_classes=NUM_CLASSES, pretrained=True).to(device)
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.Adam(model.parameters(), lr=args.lr)
+    use_ckpt = uses_activation_checkpointing(args.model, args.strategy)
 
     config = {
         "model": args.model,
@@ -216,6 +227,8 @@ def train(args):
         "cudnn_deterministic": cudnn_flags["cudnn_deterministic"],
         "cudnn_benchmark": cudnn_flags["cudnn_benchmark"],
         "macro_f1_labels": f"0..{NUM_CLASSES - 1} (fixed {NUM_CLASSES} labels)",
+        "activation_checkpointing": ACTIVATION_CHECKPOINTING_TAG if use_ckpt else False,
+        "activation_checkpointing_granularity": ACTIVATION_CHECKPOINTING_GRANULARITY if use_ckpt else None,
         "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     }
     config.update(get_run_environment())
@@ -225,6 +238,8 @@ def train(args):
 
     history = []
     total_train_time = 0.0
+    if torch.cuda.is_available():
+        torch.cuda.reset_peak_memory_stats()
 
     for epoch in range(args.epochs):
         model.train()
@@ -239,7 +254,8 @@ def train(args):
 
             if args.strategy == "augmix":
                 loss, ce_val, jsd_val = compute_augmix_loss(
-                    model, batch_data, labels, criterion, args.jsd_weight, device
+                    model, batch_data, labels, criterion, args.jsd_weight, device,
+                    checkpoint_enabled=use_ckpt,
                 )
                 running_ce += ce_val
                 running_jsd += jsd_val
@@ -295,7 +311,15 @@ def train(args):
         "Inference_Time_Sec": round(val_infer_time, 2),
     }
 
+    # Resource use is added to config.json at the end (written again before metrics.json, which stays last).
+    config["training_time_sec"] = final_metrics["Training_Time_Sec"]
+    if torch.cuda.is_available():
+        config["peak_gpu_memory_allocated_gib"] = round(torch.cuda.max_memory_allocated() / 2**30, 3)
+        config["peak_gpu_memory_reserved_gib"] = round(torch.cuda.max_memory_reserved() / 2**30, 3)
+
     torch.save(model.state_dict(), os.path.join(save_dir, "model_weights.pth"))
+    with open(os.path.join(save_dir, "config.json"), "w") as f:
+        json.dump(config, f, indent=4)
     np.savetxt(os.path.join(save_dir, "clean_val_confusion_matrix.txt"), conf_matrix, fmt="%d")
 
     with open(os.path.join(save_dir, "history.json"), "w") as f:

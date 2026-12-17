@@ -1,0 +1,92 @@
+{
+  "status": "validation_only",
+  "created_at": "2026-12-17T06:23:56.519067",
+  "model": "convnext_tiny",
+  "training_seed": 42,
+  "split_seed": 42,
+  "split_file": "results/phase3_v2/split/split_v2.csv",
+  "split_sha256": "cae3c7b9f05545f2666345eca57c6c2f8ffe37f940f9736d26157bf2e20c5a43",
+  "train_corruptions_unchanged": [
+    "gaussian_noise",
+    "motion_blur",
+    "fog",
+    "brightness"
+  ],
+  "held_out_corruptions": [
+    "jpeg_compression",
+    "defocus_blur",
+    "snow"
+  ],
+  "severities": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "evaluation_seed_base": 1000003,
+  "evaluation_seed_formula": "1000003 + Orig_Train_Idx + 39209 * (5 * heldout_corruption_index + severity - 1)",
+  "image_preprocessing": "224x224 resize; uint8 RGB corruption; ToTensor; ImageNet normalization",
+  "macro_f1": "mean of 43 per-class F1 values, labels 0..42, zero_division=0",
+  "evaluation_batch_size": 16,
+  "evaluation_workers": 0,
+  "N_val": 7830,
+  "checkpoints": {
+    "clean": {
+      "path": "results/phase3_v2/runs/convnext_tiny_clean_seed42/model_weights.pth",
+      "sha256": "4eb24d5233a4442133686acaeb7c48383b9c26471f94583b46fc45ecbd953933"
+    },
+    "augmix": {
+      "path": "results/phase3_v2/runs/convnext_tiny_augmix_seed42/model_weights.pth",
+      "sha256": "0563d21fae56fc2d4c866ced2f5e9cfe0c6153a1c9d5209af0dc471161df3275"
+    },
+    "mixed_corruption": {
+      "path": "results/phase3_v2/runs/convnext_tiny_mixed_corruption_seed42/model_weights.pth",
+      "sha256": "94d13905093fc56929efa79de57b1fd4051aeedcd82128946c674f4f9abb92b6"
+    }
+  },
+  "config_paths": {
+    "clean": "results/phase3_v2/runs/convnext_tiny_clean_seed42/config.json",
+    "augmix": "results/phase3_v2/runs/convnext_tiny_augmix_seed42/config.json",
+    "mixed_corruption": "results/phase3_v2/runs/convnext_tiny_mixed_corruption_seed42/config.json"
+  },
+  "training_settings": {
+    "clean": {
+      "epochs": 5,
+      "batch_size": 32,
+      "lr": 0.001,
+      "grad_clip_norm": 1.0,
+      "num_workers": 4,
+      "gradient_checkpointing": null
+    },
+    "augmix": {
+      "epochs": 5,
+      "batch_size": 32,
+      "lr": 0.001,
+      "grad_clip_norm": 1.0,
+      "num_workers": 4,
+      "gradient_checkpointing": null
+    },
+    "mixed_corruption": {
+      "epochs": 5,
+      "batch_size": 32,
+      "lr": 0.001,
+      "grad_clip_norm": 1.0,
+      "num_workers": 4,
+      "gradient_checkpointing": null
+    }
+  },
+  "provenance": {
+    "python_version": "3.11.9",
+    "torch_version": "2.5.1+cu121",
+    "torchvision_version": "0.20.1+cu121",
+    "numpy_version": "2.4.6",
+    "imagecorruptions_version": "1.1.2",
+    "scikit_learn_version": "1.9.1",
+    "pillow_version": "12.3.0",
+    "cuda_version": "12.1",
+    "cudnn_version": 90100,
+    "git_commit": "635baa1c6d1b4a3193224ab1f7fb4a61ec58bd95",
+    "git_tracked_changes": true
+  }
+}

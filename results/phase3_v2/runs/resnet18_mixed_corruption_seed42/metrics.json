@@ -1,0 +1,9 @@
+{
+    "Model": "resnet18",
+    "Strategy": "mixed_corruption",
+    "Seed": 42,
+    "Clean_Val_Accuracy": 97.31,
+    "Clean_Val_Macro_F1": 95.7,
+    "Training_Time_Sec": 432.33,
+    "Inference_Time_Sec": 17.16
+}

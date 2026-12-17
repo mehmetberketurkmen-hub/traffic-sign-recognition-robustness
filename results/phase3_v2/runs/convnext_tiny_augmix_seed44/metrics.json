@@ -1,0 +1,9 @@
+{
+    "Model": "convnext_tiny",
+    "Strategy": "augmix",
+    "Seed": 44,
+    "Clean_Val_Accuracy": 99.25,
+    "Clean_Val_Macro_F1": 98.9,
+    "Training_Time_Sec": 9305.04,
+    "Inference_Time_Sec": 90.01
+}

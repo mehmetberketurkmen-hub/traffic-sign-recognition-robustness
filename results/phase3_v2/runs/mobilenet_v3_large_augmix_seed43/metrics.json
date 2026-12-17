@@ -1,0 +1,9 @@
+{
+    "Model": "mobilenet_v3_large",
+    "Strategy": "augmix",
+    "Seed": 43,
+    "Clean_Val_Accuracy": 96.86,
+    "Clean_Val_Macro_F1": 95.78,
+    "Training_Time_Sec": 1242.83,
+    "Inference_Time_Sec": 16.12
+}
