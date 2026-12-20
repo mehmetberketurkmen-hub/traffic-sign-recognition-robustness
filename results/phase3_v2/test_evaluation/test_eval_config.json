@@ -1,0 +1,599 @@
+{
+  "description": "Protocol of the final evaluation of the 45 Phase 3 v2 checkpoints. Read by src/eval_test_official_v2.py, which stops if it differs from the code.",
+  "status": "prepared, not run on the official test set",
+  "checkpoint_selection": "none; final epoch-5 weights of every run",
+  "split_sha256": "cae3c7b9f05545f2666345eca57c6c2f8ffe37f940f9736d26157bf2e20c5a43",
+  "test_set": {
+    "torchvision_root": "data",
+    "images_dir": "data/gtsrb/GTSRB/Final_Test/Images",
+    "labels_csv": "data/gtsrb/GT-final_test.csv",
+    "n_images": 12630,
+    "access": "only with --split test --official-test --advisor-approved"
+  },
+  "defaults": {
+    "batch_size": 16,
+    "num_workers": 0,
+    "note": "defaults of the supervisor's held-out script; the values used are recorded in every results.json"
+  },
+  "seen_and_heldout_code_differ": true,
+  "pipelines": {
+    "clean_and_seen": {
+      "code": "phase3_data.CorruptedValGTSRB",
+      "used_before_in": "src/eval_phase3_val.py",
+      "image_seed": "42 + position + N * (5 * corruption_index + severity - 1)",
+      "position": "position in the evaluated split; N = split size (7830 val, 12630 test)",
+      "corruption_order": [
+        "gaussian_noise",
+        "motion_blur",
+        "fog",
+        "brightness"
+      ],
+      "note": "On the test set this equals the Phase 2 formula (test_corruptions.CorruptedGTSRB: 42 + idx + 12630 * condition_id)."
+    },
+    "heldout": {
+      "code": "eval_unseen_corruptions_v2.HeldOutValDataset",
+      "used_before_in": "src/eval_unseen_corruptions_v2.py",
+      "image_seed": "1000003 + base_index + N_base * (5 * heldout_index + severity - 1)",
+      "position": "index in the base dataset; N_base = 39209 in validation (full official training set), 12630 on the test set",
+      "corruption_order": [
+        "jpeg_compression",
+        "defocus_blur",
+        "snow"
+      ]
+    }
+  },
+  "seeds": {
+    "seen_offset": 42,
+    "heldout_base": 1000003
+  },
+  "preprocessing": "Resize 224x224, uint8 RGB corruption, ToTensor, ImageNet normalization (both pipelines)",
+  "metrics": {
+    "accuracy": "percent",
+    "macro_f1": "mean of 43 per-class F1 values, labels 0..42, zero_division=0, percent",
+    "rounding": "4 decimals"
+  },
+  "conditions": [
+    {
+      "group": "clean",
+      "corruption": "clean",
+      "severity": 0
+    },
+    {
+      "group": "seen",
+      "corruption": "gaussian_noise",
+      "severity": 1
+    },
+    {
+      "group": "seen",
+      "corruption": "gaussian_noise",
+      "severity": 2
+    },
+    {
+      "group": "seen",
+      "corruption": "gaussian_noise",
+      "severity": 3
+    },
+    {
+      "group": "seen",
+      "corruption": "gaussian_noise",
+      "severity": 4
+    },
+    {
+      "group": "seen",
+      "corruption": "gaussian_noise",
+      "severity": 5
+    },
+    {
+      "group": "seen",
+      "corruption": "motion_blur",
+      "severity": 1
+    },
+    {
+      "group": "seen",
+      "corruption": "motion_blur",
+      "severity": 2
+    },
+    {
+      "group": "seen",
+      "corruption": "motion_blur",
+      "severity": 3
+    },
+    {
+      "group": "seen",
+      "corruption": "motion_blur",
+      "severity": 4
+    },
+    {
+      "group": "seen",
+      "corruption": "motion_blur",
+      "severity": 5
+    },
+    {
+      "group": "seen",
+      "corruption": "fog",
+      "severity": 1
+    },
+    {
+      "group": "seen",
+      "corruption": "fog",
+      "severity": 2
+    },
+    {
+      "group": "seen",
+      "corruption": "fog",
+      "severity": 3
+    },
+    {
+      "group": "seen",
+      "corruption": "fog",
+      "severity": 4
+    },
+    {
+      "group": "seen",
+      "corruption": "fog",
+      "severity": 5
+    },
+    {
+      "group": "seen",
+      "corruption": "brightness",
+      "severity": 1
+    },
+    {
+      "group": "seen",
+      "corruption": "brightness",
+      "severity": 2
+    },
+    {
+      "group": "seen",
+      "corruption": "brightness",
+      "severity": 3
+    },
+    {
+      "group": "seen",
+      "corruption": "brightness",
+      "severity": 4
+    },
+    {
+      "group": "seen",
+      "corruption": "brightness",
+      "severity": 5
+    },
+    {
+      "group": "heldout",
+      "corruption": "jpeg_compression",
+      "severity": 1
+    },
+    {
+      "group": "heldout",
+      "corruption": "jpeg_compression",
+      "severity": 2
+    },
+    {
+      "group": "heldout",
+      "corruption": "jpeg_compression",
+      "severity": 3
+    },
+    {
+      "group": "heldout",
+      "corruption": "jpeg_compression",
+      "severity": 4
+    },
+    {
+      "group": "heldout",
+      "corruption": "jpeg_compression",
+      "severity": 5
+    },
+    {
+      "group": "heldout",
+      "corruption": "defocus_blur",
+      "severity": 1
+    },
+    {
+      "group": "heldout",
+      "corruption": "defocus_blur",
+      "severity": 2
+    },
+    {
+      "group": "heldout",
+      "corruption": "defocus_blur",
+      "severity": 3
+    },
+    {
+      "group": "heldout",
+      "corruption": "defocus_blur",
+      "severity": 4
+    },
+    {
+      "group": "heldout",
+      "corruption": "defocus_blur",
+      "severity": 5
+    },
+    {
+      "group": "heldout",
+      "corruption": "snow",
+      "severity": 1
+    },
+    {
+      "group": "heldout",
+      "corruption": "snow",
+      "severity": 2
+    },
+    {
+      "group": "heldout",
+      "corruption": "snow",
+      "severity": 3
+    },
+    {
+      "group": "heldout",
+      "corruption": "snow",
+      "severity": 4
+    },
+    {
+      "group": "heldout",
+      "corruption": "snow",
+      "severity": 5
+    }
+  ],
+  "checkpoints": [
+    {
+      "run": "resnet18_clean_seed42",
+      "model": "resnet18",
+      "strategy": "clean",
+      "seed": 42,
+      "path": "results/phase3_v2/runs/resnet18_clean_seed42/model_weights.pth",
+      "sha256": "f1c02add3ffa3057b254d5749f53488bffd52a3281e1e9d9c7a82adc083a6bc0"
+    },
+    {
+      "run": "resnet18_clean_seed43",
+      "model": "resnet18",
+      "strategy": "clean",
+      "seed": 43,
+      "path": "results/phase3_v2/runs/resnet18_clean_seed43/model_weights.pth",
+      "sha256": "9f09612db30c229da9a433e56784ea482eb29ed6a67010234e4046e9be5798f3"
+    },
+    {
+      "run": "resnet18_clean_seed44",
+      "model": "resnet18",
+      "strategy": "clean",
+      "seed": 44,
+      "path": "results/phase3_v2/runs/resnet18_clean_seed44/model_weights.pth",
+      "sha256": "0937b218c6b0113bd700060e632443f4df11897ac0fcf2ca93f50331d27d29c3"
+    },
+    {
+      "run": "resnet18_clean_seed45",
+      "model": "resnet18",
+      "strategy": "clean",
+      "seed": 45,
+      "path": "results/phase3_v2/runs/resnet18_clean_seed45/model_weights.pth",
+      "sha256": "829de57c92bc6b7280220657c573fc99417077c9acd25a7b5b405284f62de11b"
+    },
+    {
+      "run": "resnet18_clean_seed46",
+      "model": "resnet18",
+      "strategy": "clean",
+      "seed": 46,
+      "path": "results/phase3_v2/runs/resnet18_clean_seed46/model_weights.pth",
+      "sha256": "3f91d4fb37ab06f7e2e8d8e208ddc0e70e3b1827433bf84f1897700f04f669f3"
+    },
+    {
+      "run": "resnet18_augmix_seed42",
+      "model": "resnet18",
+      "strategy": "augmix",
+      "seed": 42,
+      "path": "results/phase3_v2/runs/resnet18_augmix_seed42/model_weights.pth",
+      "sha256": "9ee3b652192e3ff0ee46198ec2b00ec9f8e08c193c9f9dc3f1d84753cf175f3d"
+    },
+    {
+      "run": "resnet18_augmix_seed43",
+      "model": "resnet18",
+      "strategy": "augmix",
+      "seed": 43,
+      "path": "results/phase3_v2/runs/resnet18_augmix_seed43/model_weights.pth",
+      "sha256": "eab106df0cd459df0f4809eb2f85e4b24db7cd0a8a6ae06102870f973e5bd2fe"
+    },
+    {
+      "run": "resnet18_augmix_seed44",
+      "model": "resnet18",
+      "strategy": "augmix",
+      "seed": 44,
+      "path": "results/phase3_v2/runs/resnet18_augmix_seed44/model_weights.pth",
+      "sha256": "65ef2dfe82d671821b9bcbf334ccca7fce7bbd9e2118b106a121ecead68e52a8"
+    },
+    {
+      "run": "resnet18_augmix_seed45",
+      "model": "resnet18",
+      "strategy": "augmix",
+      "seed": 45,
+      "path": "results/phase3_v2/runs/resnet18_augmix_seed45/model_weights.pth",
+      "sha256": "ceaa64ef84354ca0f1b0a381e1a13e273c1d242a771e29e639b739916ed56074"
+    },
+    {
+      "run": "resnet18_augmix_seed46",
+      "model": "resnet18",
+      "strategy": "augmix",
+      "seed": 46,
+      "path": "results/phase3_v2/runs/resnet18_augmix_seed46/model_weights.pth",
+      "sha256": "e00d570e1d824ec3dc636847506887fd60496b9fe23c64aec37a6195892ca64b"
+    },
+    {
+      "run": "resnet18_mixed_corruption_seed42",
+      "model": "resnet18",
+      "strategy": "mixed_corruption",
+      "seed": 42,
+      "path": "results/phase3_v2/runs/resnet18_mixed_corruption_seed42/model_weights.pth",
+      "sha256": "931819774458aebc16c0de42ef14d739e1d72059af242768029f44f8e1e82a30"
+    },
+    {
+      "run": "resnet18_mixed_corruption_seed43",
+      "model": "resnet18",
+      "strategy": "mixed_corruption",
+      "seed": 43,
+      "path": "results/phase3_v2/runs/resnet18_mixed_corruption_seed43/model_weights.pth",
+      "sha256": "474936226d8cd0bca3a33427e691bcf2d747df16ac422e0236eae446f55306be"
+    },
+    {
+      "run": "resnet18_mixed_corruption_seed44",
+      "model": "resnet18",
+      "strategy": "mixed_corruption",
+      "seed": 44,
+      "path": "results/phase3_v2/runs/resnet18_mixed_corruption_seed44/model_weights.pth",
+      "sha256": "e6ed1d88970f3a1fad7a836988a8b438e3d90ebc9c08fa98a0389f3725e1a1ad"
+    },
+    {
+      "run": "resnet18_mixed_corruption_seed45",
+      "model": "resnet18",
+      "strategy": "mixed_corruption",
+      "seed": 45,
+      "path": "results/phase3_v2/runs/resnet18_mixed_corruption_seed45/model_weights.pth",
+      "sha256": "7d5437cda30b60441341b560787f0fb53b3e0c38cc3cfeea2a7ae1267a0dcf4f"
+    },
+    {
+      "run": "resnet18_mixed_corruption_seed46",
+      "model": "resnet18",
+      "strategy": "mixed_corruption",
+      "seed": 46,
+      "path": "results/phase3_v2/runs/resnet18_mixed_corruption_seed46/model_weights.pth",
+      "sha256": "32aa62ec38e09c9735ed309e2df9460e338e2af4fc3af52aa0a45acffcffd389"
+    },
+    {
+      "run": "mobilenet_v3_large_clean_seed42",
+      "model": "mobilenet_v3_large",
+      "strategy": "clean",
+      "seed": 42,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_clean_seed42/model_weights.pth",
+      "sha256": "13b652c62608b0007995f1fa9189750b0dfbbd0d0d78811c0e69add83a37ac1b"
+    },
+    {
+      "run": "mobilenet_v3_large_clean_seed43",
+      "model": "mobilenet_v3_large",
+      "strategy": "clean",
+      "seed": 43,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_clean_seed43/model_weights.pth",
+      "sha256": "7ca56a5d69abbb0c2c1b30d56b5c8cbab31e782e6daac60642b8e362d940583d"
+    },
+    {
+      "run": "mobilenet_v3_large_clean_seed44",
+      "model": "mobilenet_v3_large",
+      "strategy": "clean",
+      "seed": 44,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_clean_seed44/model_weights.pth",
+      "sha256": "9e5eeced02a96a262f9b9ec5e8f94869776a584cea4593aeeb4cfbc7cb5ed468"
+    },
+    {
+      "run": "mobilenet_v3_large_clean_seed45",
+      "model": "mobilenet_v3_large",
+      "strategy": "clean",
+      "seed": 45,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_clean_seed45/model_weights.pth",
+      "sha256": "4f612741fd0b997fcedc83d00d2369320c2ce22fe7b560368fd1e454dc675c53"
+    },
+    {
+      "run": "mobilenet_v3_large_clean_seed46",
+      "model": "mobilenet_v3_large",
+      "strategy": "clean",
+      "seed": 46,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_clean_seed46/model_weights.pth",
+      "sha256": "2b7ccb98685899abf610aab73d368acf938166fff2460ca1db7c6a264fcd8b6d"
+    },
+    {
+      "run": "mobilenet_v3_large_augmix_seed42",
+      "model": "mobilenet_v3_large",
+      "strategy": "augmix",
+      "seed": 42,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_augmix_seed42/model_weights.pth",
+      "sha256": "9194fc894ccd972259779769a94ec0b267ed2120b7ff6ed07786d4b9fd97b90b"
+    },
+    {
+      "run": "mobilenet_v3_large_augmix_seed43",
+      "model": "mobilenet_v3_large",
+      "strategy": "augmix",
+      "seed": 43,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_augmix_seed43/model_weights.pth",
+      "sha256": "d74c63327b31b165a742ee77c492a833cf904b28ee1a3036eb12f4e8c597d4df"
+    },
+    {
+      "run": "mobilenet_v3_large_augmix_seed44",
+      "model": "mobilenet_v3_large",
+      "strategy": "augmix",
+      "seed": 44,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_augmix_seed44/model_weights.pth",
+      "sha256": "c75dff69b4e91cb9f1d0d546e97a7d81da649dd80dc8d019c1cb4089cd5bc4d8"
+    },
+    {
+      "run": "mobilenet_v3_large_augmix_seed45",
+      "model": "mobilenet_v3_large",
+      "strategy": "augmix",
+      "seed": 45,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_augmix_seed45/model_weights.pth",
+      "sha256": "34b0cd6034568f2010c15fa5c49e210b710f99657f5e346fb143d06ae78f5ce6"
+    },
+    {
+      "run": "mobilenet_v3_large_augmix_seed46",
+      "model": "mobilenet_v3_large",
+      "strategy": "augmix",
+      "seed": 46,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_augmix_seed46/model_weights.pth",
+      "sha256": "89d603fdfeb53d7091a624e36762f0c1756734e75ffcc12cbbaa427f7c35d5cf"
+    },
+    {
+      "run": "mobilenet_v3_large_mixed_corruption_seed42",
+      "model": "mobilenet_v3_large",
+      "strategy": "mixed_corruption",
+      "seed": 42,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_mixed_corruption_seed42/model_weights.pth",
+      "sha256": "95f4e6b2d15b60fb3935552baa97d0b8809b0451f8f06b1ec1734b304a7c3bc1"
+    },
+    {
+      "run": "mobilenet_v3_large_mixed_corruption_seed43",
+      "model": "mobilenet_v3_large",
+      "strategy": "mixed_corruption",
+      "seed": 43,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_mixed_corruption_seed43/model_weights.pth",
+      "sha256": "8b588eb85aa6961ce88aba48ae54e37039c772db86d1d7f532bf458e78e6bbc1"
+    },
+    {
+      "run": "mobilenet_v3_large_mixed_corruption_seed44",
+      "model": "mobilenet_v3_large",
+      "strategy": "mixed_corruption",
+      "seed": 44,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_mixed_corruption_seed44/model_weights.pth",
+      "sha256": "1ae80c7d9ea5696cf3c25b7d9cbb8c6f7a23fd46e4f1e9be178aed38ab7a4c15"
+    },
+    {
+      "run": "mobilenet_v3_large_mixed_corruption_seed45",
+      "model": "mobilenet_v3_large",
+      "strategy": "mixed_corruption",
+      "seed": 45,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_mixed_corruption_seed45/model_weights.pth",
+      "sha256": "02fc2f32165eead86f2c44b507006818e7a496ca845d8c09d4c166ddc0ccda77"
+    },
+    {
+      "run": "mobilenet_v3_large_mixed_corruption_seed46",
+      "model": "mobilenet_v3_large",
+      "strategy": "mixed_corruption",
+      "seed": 46,
+      "path": "results/phase3_v2/runs/mobilenet_v3_large_mixed_corruption_seed46/model_weights.pth",
+      "sha256": "89d8eff436e3191f7f83a9d136f9e4fa9e7ca4cce4232cf521e7f5dda5380aa2"
+    },
+    {
+      "run": "convnext_tiny_clean_seed42",
+      "model": "convnext_tiny",
+      "strategy": "clean",
+      "seed": 42,
+      "path": "results/phase3_v2/runs/convnext_tiny_clean_seed42/model_weights.pth",
+      "sha256": "4eb24d5233a4442133686acaeb7c48383b9c26471f94583b46fc45ecbd953933"
+    },
+    {
+      "run": "convnext_tiny_clean_seed43",
+      "model": "convnext_tiny",
+      "strategy": "clean",
+      "seed": 43,
+      "path": "results/phase3_v2/runs/convnext_tiny_clean_seed43/model_weights.pth",
+      "sha256": "c1ff82a10c75126fde8881239cb261f5077dc6f1cb5cd7ce95bf97c044e7933d"
+    },
+    {
+      "run": "convnext_tiny_clean_seed44",
+      "model": "convnext_tiny",
+      "strategy": "clean",
+      "seed": 44,
+      "path": "results/phase3_v2/runs/convnext_tiny_clean_seed44/model_weights.pth",
+      "sha256": "a9ee0763d6585ba3767f5841490ed213c1e9b34ec92a01f01e8b6fe185cdf559"
+    },
+    {
+      "run": "convnext_tiny_clean_seed45",
+      "model": "convnext_tiny",
+      "strategy": "clean",
+      "seed": 45,
+      "path": "results/phase3_v2/runs/convnext_tiny_clean_seed45/model_weights.pth",
+      "sha256": "4c82dfedd85a7dfafa0d1a49a00820681da60fd0b11d2ce20e857c4d51adce1b"
+    },
+    {
+      "run": "convnext_tiny_clean_seed46",
+      "model": "convnext_tiny",
+      "strategy": "clean",
+      "seed": 46,
+      "path": "results/phase3_v2/runs/convnext_tiny_clean_seed46/model_weights.pth",
+      "sha256": "dc0a17e5ba0d98c859582ddf5b97ece2eebad0c07cc485f119e5e5f0de4776e0"
+    },
+    {
+      "run": "convnext_tiny_augmix_seed42",
+      "model": "convnext_tiny",
+      "strategy": "augmix",
+      "seed": 42,
+      "path": "results/phase3_v2/runs/convnext_tiny_augmix_seed42/model_weights.pth",
+      "sha256": "0563d21fae56fc2d4c866ced2f5e9cfe0c6153a1c9d5209af0dc471161df3275"
+    },
+    {
+      "run": "convnext_tiny_augmix_seed43",
+      "model": "convnext_tiny",
+      "strategy": "augmix",
+      "seed": 43,
+      "path": "results/phase3_v2/runs/convnext_tiny_augmix_seed43/model_weights.pth",
+      "sha256": "6eacd5766db59fabee15c0e69089d0c46bced9260ea73804621f0791a57cfa68"
+    },
+    {
+      "run": "convnext_tiny_augmix_seed44",
+      "model": "convnext_tiny",
+      "strategy": "augmix",
+      "seed": 44,
+      "path": "results/phase3_v2/runs/convnext_tiny_augmix_seed44/model_weights.pth",
+      "sha256": "7960b5bc1b49d85095bf6f30a3bcfb7cfb0a30d9e612d53523e2f40342cd240f"
+    },
+    {
+      "run": "convnext_tiny_augmix_seed45",
+      "model": "convnext_tiny",
+      "strategy": "augmix",
+      "seed": 45,
+      "path": "results/phase3_v2/runs/convnext_tiny_augmix_seed45/model_weights.pth",
+      "sha256": "bf23932a79bca44879ba8c92e0003031bfe8bda306a35f2ff62491558c591a1a"
+    },
+    {
+      "run": "convnext_tiny_augmix_seed46",
+      "model": "convnext_tiny",
+      "strategy": "augmix",
+      "seed": 46,
+      "path": "results/phase3_v2/runs/convnext_tiny_augmix_seed46/model_weights.pth",
+      "sha256": "517ffbea5b109a2baae264c7aee2d08bd9f483e879229585602b55214ad73613"
+    },
+    {
+      "run": "convnext_tiny_mixed_corruption_seed42",
+      "model": "convnext_tiny",
+      "strategy": "mixed_corruption",
+      "seed": 42,
+      "path": "results/phase3_v2/runs/convnext_tiny_mixed_corruption_seed42/model_weights.pth",
+      "sha256": "94d13905093fc56929efa79de57b1fd4051aeedcd82128946c674f4f9abb92b6"
+    },
+    {
+      "run": "convnext_tiny_mixed_corruption_seed43",
+      "model": "convnext_tiny",
+      "strategy": "mixed_corruption",
+      "seed": 43,
+      "path": "results/phase3_v2/runs/convnext_tiny_mixed_corruption_seed43/model_weights.pth",
+      "sha256": "ab230e4a42383537370157f6c261cba1014cb1cad58bfacf06b45b19497dc4fc"
+    },
+    {
+      "run": "convnext_tiny_mixed_corruption_seed44",
+      "model": "convnext_tiny",
+      "strategy": "mixed_corruption",
+      "seed": 44,
+      "path": "results/phase3_v2/runs/convnext_tiny_mixed_corruption_seed44/model_weights.pth",
+      "sha256": "7771ba3a36a54c4832ad0408ecf37c18e20a5b12dfe66980fbd34ff0af9038e6"
+    },
+    {
+      "run": "convnext_tiny_mixed_corruption_seed45",
+      "model": "convnext_tiny",
+      "strategy": "mixed_corruption",
+      "seed": 45,
+      "path": "results/phase3_v2/runs/convnext_tiny_mixed_corruption_seed45/model_weights.pth",
+      "sha256": "80f64d7d25b885d3049f48ae0f8cb3c81e3bd3fe2afc77d9b3da8c381461b751"
+    },
+    {
+      "run": "convnext_tiny_mixed_corruption_seed46",
+      "model": "convnext_tiny",
+      "strategy": "mixed_corruption",
+      "seed": 46,
+      "path": "results/phase3_v2/runs/convnext_tiny_mixed_corruption_seed46/model_weights.pth",
+      "sha256": "1cf3d2d7067609cc8b869a4d60d5885f633ce08ddb4e2939e282e9316f5cdfdc"
+    }
+  ]
+}
