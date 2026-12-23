@@ -1,0 +1,503 @@
+{
+ "created": "2026-12-20T21:03:52",
+ "architecture": "resnet18",
+ "training_seed": 42,
+ "gallery_images": 83,
+ "weights_sha256": {
+  "clean": "f1c02add3ffa3057b254d5749f53488bffd52a3281e1e9d9c7a82adc083a6bc0",
+  "augmix": "9ee3b652192e3ff0ee46198ec2b00ec9f8e08c193c9f9dc3f1d84753cf175f3d",
+  "mixed_corruption": "931819774458aebc16c0de42ef14d739e1d72059af242768029f44f8e1e82a30"
+ },
+ "counts": {
+  "corrupted_cases": 1162,
+  "images_right_on_original_for_all": 78,
+  "only_mixed_right": 91,
+  "only_augmix_right": 6,
+  "only_clean_right": 15,
+  "none_right": 93
+ },
+ "scenarios": [
+  {
+   "title": "Mixed corruption succeeds",
+   "text": "All three training strategies recognise the original image. Under strong brightness, a seen corruption, only mixed-corruption training still gives the right sign.",
+   "rule": "All three training strategies are right on the original image. Among the seen corruptions where only mixed-corruption training is right, the case with the highest confidence of the least confident strategy.",
+   "base_index": 27059,
+   "cases": [
+    {
+     "base_index": 27059,
+     "class_id": 21,
+     "corruption": null,
+     "severity": 0,
+     "top": {
+      "clean": [
+       [
+        21,
+        0.9996906518936157
+       ],
+       [
+        31,
+        0.00025653725606389344
+       ],
+       [
+        26,
+        2.707846579141915e-05
+       ]
+      ],
+      "augmix": [
+       [
+        21,
+        0.9999997615814209
+       ],
+       [
+        2,
+        2.848990448001132e-07
+       ],
+       [
+        19,
+        1.6583324713437264e-09
+       ]
+      ],
+      "mixed_corruption": [
+       [
+        21,
+        1.0
+       ],
+       [
+        26,
+        6.285818976436985e-09
+       ],
+       [
+        2,
+        5.627622368109542e-09
+       ]
+      ]
+     }
+    },
+    {
+     "base_index": 27059,
+     "class_id": 21,
+     "corruption": "brightness",
+     "severity": 5,
+     "top": {
+      "clean": [
+       [
+        31,
+        0.947469174861908
+       ],
+       [
+        21,
+        0.03309142217040062
+       ],
+       [
+        29,
+        0.007136807776987553
+       ]
+      ],
+      "augmix": [
+       [
+        31,
+        1.0
+       ],
+       [
+        0,
+        5.93270377269306e-10
+       ],
+       [
+        29,
+        5.306348693778773e-10
+       ]
+      ],
+      "mixed_corruption": [
+       [
+        21,
+        0.9999626874923706
+       ],
+       [
+        26,
+        1.5014085875009187e-05
+       ],
+       [
+        31,
+        1.0059400665340945e-05
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Unseen corruption: snow",
+   "text": "The same Keep right sign with snow at severity 3 and severity 5. No training strategy used snow.",
+   "rule": "Keep right with snow was set in advance. Of the two gallery images, the one where only mixed-corruption training is right more often.",
+   "base_index": 36088,
+   "cases": [
+    {
+     "base_index": 36088,
+     "class_id": 38,
+     "corruption": null,
+     "severity": 0,
+     "top": {
+      "clean": [
+       [
+        38,
+        0.9999995231628418
+       ],
+       [
+        13,
+        1.2759259959693736e-07
+       ],
+       [
+        40,
+        7.425671100236286e-08
+       ]
+      ],
+      "augmix": [
+       [
+        38,
+        1.0
+       ],
+       [
+        23,
+        8.310244159481783e-11
+       ],
+       [
+        3,
+        9.914022727763872e-13
+       ]
+      ],
+      "mixed_corruption": [
+       [
+        38,
+        1.0
+       ],
+       [
+        40,
+        1.1504471680856554e-10
+       ],
+       [
+        36,
+        6.603022989493113e-11
+       ]
+      ]
+     }
+    },
+    {
+     "base_index": 36088,
+     "class_id": 38,
+     "corruption": "snow",
+     "severity": 3,
+     "top": {
+      "clean": [
+       [
+        13,
+        0.977293074131012
+       ],
+       [
+        40,
+        0.004390470217913389
+       ],
+       [
+        20,
+        0.0023648326750844717
+       ]
+      ],
+      "augmix": [
+       [
+        13,
+        0.6718454360961914
+       ],
+       [
+        20,
+        0.12338418513536453
+       ],
+       [
+        40,
+        0.11604884266853333
+       ]
+      ],
+      "mixed_corruption": [
+       [
+        38,
+        0.869857907295227
+       ],
+       [
+        30,
+        0.01653684861958027
+       ],
+       [
+        23,
+        0.01490616425871849
+       ]
+      ]
+     }
+    },
+    {
+     "base_index": 36088,
+     "class_id": 38,
+     "corruption": "snow",
+     "severity": 5,
+     "top": {
+      "clean": [
+       [
+        13,
+        0.8839080929756165
+       ],
+       [
+        38,
+        0.04320896789431572
+       ],
+       [
+        40,
+        0.04173899441957474
+       ]
+      ],
+      "augmix": [
+       [
+        13,
+        0.4142199158668518
+       ],
+       [
+        40,
+        0.3689137101173401
+       ],
+       [
+        20,
+        0.11627492308616638
+       ]
+      ],
+      "mixed_corruption": [
+       [
+        38,
+        0.9839736819267273
+       ],
+       [
+        39,
+        0.005547214299440384
+       ],
+       [
+        30,
+        0.0021864224690943956
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "AugMix succeeds",
+   "text": "Mixed-corruption training is better on average under corruption, but not on every image. Here only AugMix gives the right sign.",
+   "rule": "All three training strategies are right on the original image. Among the cases where only AugMix is right, the one with the highest confidence of the less confident of AugMix and mixed corruption.",
+   "base_index": 23219,
+   "cases": [
+    {
+     "base_index": 23219,
+     "class_id": 15,
+     "corruption": null,
+     "severity": 0,
+     "top": {
+      "clean": [
+       [
+        15,
+        0.9999998807907104
+       ],
+       [
+        3,
+        5.630373323128879e-08
+       ],
+       [
+        16,
+        9.764751673912997e-09
+       ]
+      ],
+      "augmix": [
+       [
+        15,
+        1.0
+       ],
+       [
+        5,
+        5.830459812866673e-15
+       ],
+       [
+        1,
+        3.953732216194748e-16
+       ]
+      ],
+      "mixed_corruption": [
+       [
+        15,
+        0.9999769926071167
+       ],
+       [
+        16,
+        1.5031809198262636e-05
+       ],
+       [
+        7,
+        3.7946858810755657e-06
+       ]
+      ]
+     }
+    },
+    {
+     "base_index": 23219,
+     "class_id": 15,
+     "corruption": "snow",
+     "severity": 3,
+     "top": {
+      "clean": [
+       [
+        40,
+        0.42901501059532166
+       ],
+       [
+        27,
+        0.13501109182834625
+       ],
+       [
+        25,
+        0.12023382633924484
+       ]
+      ],
+      "augmix": [
+       [
+        15,
+        0.902358889579773
+       ],
+       [
+        2,
+        0.06723140925168991
+       ],
+       [
+        40,
+        0.016493724659085274
+       ]
+      ],
+      "mixed_corruption": [
+       [
+        7,
+        0.8758335113525391
+       ],
+       [
+        2,
+        0.03861328214406967
+       ],
+       [
+        16,
+        0.02686963975429535
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "All strategies fail",
+   "text": "All three training strategies recognise the original image, and all three fail after the corruption. A high confidence score does not mean that the answer is right.",
+   "rule": "All three training strategies are right on the original image. Among the cases where no strategy is right, the one with the highest confidence of the least confident strategy.",
+   "base_index": 38368,
+   "cases": [
+    {
+     "base_index": 38368,
+     "class_id": 39,
+     "corruption": null,
+     "severity": 0,
+     "top": {
+      "clean": [
+       [
+        39,
+        0.9993172883987427
+       ],
+       [
+        40,
+        0.0005460079410113394
+       ],
+       [
+        3,
+        5.835617412230931e-05
+       ]
+      ],
+      "augmix": [
+       [
+        39,
+        0.9953798055648804
+       ],
+       [
+        40,
+        0.0017824845854192972
+       ],
+       [
+        37,
+        0.0012250434374436736
+       ]
+      ],
+      "mixed_corruption": [
+       [
+        39,
+        1.0
+       ],
+       [
+        37,
+        1.3892151429217847e-08
+       ],
+       [
+        40,
+        7.690815984062738e-09
+       ]
+      ]
+     }
+    },
+    {
+     "base_index": 38368,
+     "class_id": 39,
+     "corruption": "snow",
+     "severity": 3,
+     "top": {
+      "clean": [
+       [
+        40,
+        0.890722393989563
+       ],
+       [
+        13,
+        0.0641697570681572
+       ],
+       [
+        41,
+        0.010187688283622265
+       ]
+      ],
+      "augmix": [
+       [
+        40,
+        0.7232028245925903
+       ],
+       [
+        13,
+        0.2568531930446625
+       ],
+       [
+        20,
+        0.01395388413220644
+       ]
+      ],
+      "mixed_corruption": [
+       [
+        38,
+        0.9676467180252075
+       ],
+       [
+        39,
+        0.021495703607797623
+       ],
+       [
+        30,
+        0.001846833503805101
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

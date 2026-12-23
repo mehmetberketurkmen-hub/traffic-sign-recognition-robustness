@@ -1,0 +1,30 @@
+[server]
+address = "127.0.0.1"
+port = 8501
+maxUploadSize = 10
+fileWatcherType = "none"
+showEmailPrompt = false
+
+[browser]
+serverAddress = "localhost"
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"
+
+[theme]
+base = "light"
+primaryColor = "#1f4e79"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f0f4f8"
+textColor = "#1b2733"
+font = "sans serif"
+baseFontSize = 17
+
+[theme.sidebar]
+backgroundColor = "#0c1f35"
+secondaryBackgroundColor = "#1b3651"
+textColor = "#f2f7fb"
+primaryColor = "#f7bd28"
+borderColor = "#3a566f"

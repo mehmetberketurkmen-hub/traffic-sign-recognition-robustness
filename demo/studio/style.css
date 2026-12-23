@@ -1,0 +1,194 @@
+/* Look of the demo. Animations are short and only decorate: every value is on the page from the start. */
+
+.block-container {padding-top: .9rem; padding-bottom: 2rem; max-width: 1560px;
+    padding-left: 2.4rem; padding-right: 2.4rem;}
+.wide {container-type: inline-size;}
+[data-testid=stHeader] {height: 0; min-height: 0; background: transparent;}
+[data-testid=stAppViewContainer] {background: radial-gradient(1100px 520px at 88% -8%, #d9e9f7 0, transparent 70%),
+    radial-gradient(900px 480px at 0% 105%, #dff2ea 0, transparent 70%), #f5f8fb;}
+[data-testid=stMainBlockContainer] [data-testid=stVerticalBlock] {gap: .75rem;}
+[data-testid=stMain], [data-testid=stAppViewContainer], [role=tabpanel] {outline: none !important;}
+[data-testid=stMain]::before {box-shadow: none !important;}
+[role=tabpanel] {animation: fade .45s ease-out both;}
+
+/* Header */
+.masthead {position: relative; overflow: hidden; color: #fff; border-radius: 14px; padding: .75rem 1.4rem;
+    display: flex; flex-wrap: wrap; align-items: center; gap: .1rem 1.1rem;
+    background: linear-gradient(100deg, #0a1a2e 0%, #14395e 55%, #0f7360 125%); box-shadow: 0 10px 30px rgba(10, 26, 46, .28);}
+.masthead .title {font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin: 0;}
+.masthead .sub {color: #c9d9e9; margin: 0; font-size: 1rem;}
+.masthead .chips {margin-left: auto; display: flex; gap: .5rem;}
+.masthead .chips span {border: 1px solid rgba(255, 255, 255, .28); background: rgba(255, 255, 255, .10);
+    border-radius: 999px; padding: .1rem .75rem; font-size: .92rem;}
+
+/* Opening: a sign comes out of the fog, the lamps go to green, the page opens. Any key or click skips it. */
+.intro {position: fixed; inset: 0; z-index: 2147483000; display: grid; place-content: center; justify-items: center;
+    gap: 1.5rem; color: #fff; text-align: center; cursor: pointer; overflow: hidden;
+    background: radial-gradient(900px 620px at 50% 38%, #1f4f7c, #0a1a2e 72%); animation: leave .75s cubic-bezier(.7, 0, .3, 1) 3.5s both;}
+.intro .octagon {width: 210px; height: 210px; background: #fff; padding: 9px; animation: clear 1.9s ease-out both;
+    clip-path: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);}
+.intro .octagon div {height: 100%; display: grid; place-content: center; background: linear-gradient(160deg, #d8352b, #a81d16);
+    clip-path: inherit; font-size: 3.7rem; font-weight: 700; letter-spacing: .02em;}
+.intro .haze {position: absolute; inset: -20%; pointer-events: none; animation: haze 2.3s ease-in both;
+    background: radial-gradient(42% 34% at 34% 42%, rgba(226, 236, 245, .85), transparent 70%),
+        radial-gradient(46% 38% at 66% 38%, rgba(205, 220, 234, .8), transparent 70%),
+        radial-gradient(52% 30% at 50% 60%, rgba(226, 236, 245, .6), transparent 70%);}
+.intro h1 {font-size: 3.3rem; font-weight: 700; line-height: 1.15; margin: 0; padding: 0; color: #fff;
+    animation: rise .8s cubic-bezier(.2, .8, .3, 1) 1.1s both;}
+.intro p {font-size: 1.3rem; margin: .5rem 0 0; color: #c9d9e9; animation: rise .8s cubic-bezier(.2, .8, .3, 1) 1.4s both;}
+.intro .lamps {display: flex; gap: 1rem; padding: .7rem 1.1rem; border-radius: 999px; background: #05101d;
+    border: 2px solid #35506b; animation: fade .5s ease-out 1.6s both;}
+.intro .lamps i {width: 30px; height: 30px; border-radius: 50%; background: #1b2a39;
+    animation: lamp .3s ease-out calc(1.9s + var(--order) * .4s) both;}
+
+/* Tabs and buttons */
+[data-testid=stTabs] [data-testid=stTab] p {font-size: 1.15rem; font-weight: 600;}
+[data-testid=stMain] .stButton button p {font-size: 1.05rem;}
+.stButton button {transition: transform .14s, background-color .15s, box-shadow .15s; border-radius: 10px;}
+.stButton button:hover:enabled {transform: translateY(-2px); box-shadow: 0 6px 14px rgba(10, 26, 46, .22);}
+.stButton button:active:enabled {transform: scale(.97);}
+section[data-testid=stSidebar] [data-testid=stVerticalBlock] {gap: .45rem;}
+section[data-testid=stSidebar] .stButton button {min-height: 2.1rem; padding: .1rem .3rem;}
+section[data-testid=stSidebar] [data-testid=stBaseButton-primary] {box-shadow: 0 0 16px rgba(247, 189, 40, .45);
+    color: #0a1a2e;}
+[data-testid=stSidebarHeader] {height: 1.4rem; margin-bottom: 0;}
+.side-label {font-weight: 600; margin: .35rem 0 0;}
+.side-label span {display: block; font-weight: 400; font-size: .87rem; color: #b4c6d8;}
+section[data-testid=stSidebar] [data-testid=stCaptionContainer] p {color: #b4c6d8 !important;}
+[data-testid=stMain] [data-testid=stCaptionContainer] p {font-size: .95rem; color: #45525f !important;}
+[data-testid=stCaptionContainer] {opacity: 1;}
+[data-testid=stRadio] label p {font-size: 1.05rem;}
+
+/* Stage: original image, model input, facts, traffic light */
+.stage {--size: 232px; position: relative; overflow: hidden; border-radius: 16px; padding: .85rem 1.3rem 1.05rem; color: #fff;
+    display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; gap: 0 1.2rem; align-items: center;
+    background: radial-gradient(700px 300px at 30% 0%, #1f4f7c 0, transparent 75%), linear-gradient(160deg, #0a1a2e, #102c49);
+    box-shadow: 0 14px 34px rgba(10, 26, 46, .30);}
+.stage::before {content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .13) 50%, transparent 58%);
+    animation: sweep 1.5s ease-out both;}
+.stage figure {margin: 0;}
+.stage figcaption {font-weight: 600; font-size: 1.02rem; margin-bottom: .35rem; color: #dce8f4;}
+.stage figcaption small {font-weight: 400; color: #a9bdd1; font-size: .87rem; margin-left: .35rem;}
+.stage img {display: block; width: var(--size); height: var(--size); border-radius: 10px; user-select: none;}
+.frame {position: relative; width: var(--size); height: var(--size); border-radius: 10px; overflow: hidden;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .25), 0 10px 26px rgba(0, 0, 0, .45);}
+.arrow {font-size: 2rem; color: #f7bd28; padding-top: 1.6rem; animation: nudge 1.6s ease-in-out infinite;}
+.arrow.still {animation: none; opacity: .35;}
+.compare {cursor: ew-resize; touch-action: none;}
+.compare .over {position: absolute; inset: 0; clip-path: inset(0 0 0 var(--x, 0%)); animation: wipe 1.1s ease-in-out;}
+.compare .knob {position: absolute; top: 0; bottom: 0; left: var(--x, 0%); width: 4px; margin-left: -2px; background: #f7bd28;
+    box-shadow: 0 0 14px #f7bd28; animation: edge 1.1s ease-in-out;}
+.compare .knob::after {content: "⇆"; position: absolute; top: 50%; left: 4px; width: 32px; height: 32px; line-height: 31px;
+    transform: translateY(-50%); text-align: center; border-radius: 50%; background: #f7bd28; color: #0a1a2e;
+    font-size: 1rem; font-weight: 700;}
+.compare.moved .over, .compare.moved .knob {animation: none;}
+.facts {display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .5rem 1.1rem; align-items: baseline;
+    font-size: 1.1rem; padding-left: .5rem;}
+.facts .label {color: #a9bdd1;}
+.facts strong {font-size: 1.25rem; line-height: 1.25;}
+.facts strong.big {font-size: 1.85rem; color: #ffd45e;}
+.signal {display: grid; gap: .5rem; padding: .7rem .9rem; border-radius: 18px; background: #05101d;
+    border: 2px solid #35506b; box-shadow: inset 0 0 18px #000;}
+.signal div {display: flex; align-items: center; gap: .7rem; font-size: 1rem; font-weight: 600; white-space: nowrap;}
+.signal i {width: 44px; height: 44px; border-radius: 50%; background: #1b2a39; border: 2px solid #2c4157; flex: none;}
+.signal .on i {--lamp: #22e584;}
+.signal .off i {--lamp: #ff4338;}
+.signal .on i, .signal .off i {animation: lamp .4s ease-out both, breathe 2.6s ease-in-out 2s infinite;
+    animation-delay: calc(var(--order) * .22s + .9s), 2.2s;}
+.badge {border-radius: 999px; padding: .12rem .8rem; font-size: 1rem; font-weight: 700; white-space: nowrap;}
+.seen {background: #bfe0ff; color: #0f3a63;}
+.unseen {background: #dccfff; color: #3d2394;}
+
+/* Prediction cards */
+.cards {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.7rem; margin-top: .85rem;}
+.card, .hidden-card {border-radius: 14px; border-top: 8px solid var(--strategy); padding: .65rem 1.1rem .9rem;}
+.card {position: relative; background: #fff; box-shadow: 0 8px 22px rgba(20, 48, 77, .13);
+    transition: transform .2s, box-shadow .2s; animation: rise .5s cubic-bezier(.2, .8, .3, 1) both;
+    animation-delay: calc(var(--order) * .16s + .25s);}
+.card:hover {transform: translateY(-5px); box-shadow: 0 18px 34px rgba(20, 48, 77, .24);}
+.card.right {background: linear-gradient(170deg, #fff 30%, #dcf6e7);}
+.card.wrong {background: linear-gradient(170deg, #fff 30%, #fde3e0);}
+.strategy {font-weight: 700; font-size: 1.25rem;}
+.how {color: #45525f; font-size: .97rem;}
+.card .sign {font-size: 1.65rem; font-weight: 700; line-height: 1.2; margin-top: .35rem; min-height: 2rem;}
+.card .score {font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums;}
+.row {display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-top: .3rem;}
+.track {height: 12px; border-radius: 6px; background: #d9e2ea; margin-top: .3rem; overflow: hidden;}
+.fill {height: 100%; border-radius: 6px; background: var(--strategy, #1f4e79);}
+.card > .track > .fill {transform-origin: left; animation: grow .8s cubic-bezier(.2, .7, .2, 1) both;
+    animation-delay: calc(var(--order) * .16s + .5s);}
+.ok {background: #13713a; color: #fff;}
+.bad {background: #b3261e; color: #fff;}
+.card .badge {animation: pop .4s cubic-bezier(.3, 1.7, .5, 1) both; animation-delay: calc(var(--order) * .22s + .9s);}
+.hidden-card {border: 2px dashed #a9b9c8; border-top: 8px solid var(--strategy); color: #45525f; text-align: center;}
+.hidden-card .mark {font-size: 3.2rem; font-weight: 700; line-height: 1.3; color: var(--strategy);
+    animation: breathe 1.8s ease-in-out infinite;}
+
+/* Guided demo */
+.step-title {font-size: 1.6rem; font-weight: 700; margin: 0; line-height: 1.2;}
+.step-text {font-size: 1.15rem; margin: .1rem 0 0; line-height: 1.4;}
+.progress {height: 6px; border-radius: 3px; background: #d3dee8; overflow: hidden;}
+.progress i {display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #14395e, #12876a);
+    transform-origin: left; animation: grow .6s ease-out both;}
+
+/* Results */
+.legend {display: flex; flex-wrap: wrap; gap: .3rem 1.8rem; font-size: 1.15rem; font-weight: 600;}
+.legend i, .results i {display: inline-block; width: 16px; height: 16px; border-radius: 4px; margin-right: .5rem;
+    vertical-align: -2px;}
+.panel {background: #fff; border-radius: 14px; padding: .7rem 1rem .6rem; box-shadow: 0 8px 22px rgba(20, 48, 77, .12);}
+.panel h4 {margin: 0; padding: 0; font-size: 1.3rem;}
+.panel .axis-note {color: #45525f; font-size: .95rem;}
+.plot {position: relative; margin: 1.6rem 0 0 2.3rem; border-bottom: 2px solid #8696a5;}
+.plot .tick {position: absolute; left: 0; right: 0; border-top: 1px solid #dbe3ea;}
+.plot .tick span {position: absolute; right: 100%; top: -.7em; margin-right: .45rem; font-size: .95rem; color: #33404c;}
+.plot .groups {position: absolute; inset: 0; display: flex; gap: 5%; padding: 0 1%;}
+.plot .group {flex: 1; display: flex; gap: 4%; align-items: flex-end; height: 100%;}
+.bar {position: relative; flex: 1; height: var(--value); min-width: 0;}
+.bar u {position: absolute; inset: 0; border-radius: 5px 5px 0 0; transform-origin: bottom;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--strategy) 80%, #fff), var(--strategy));
+    animation: up .9s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--order) * .06s);}
+.bar b {position: absolute; left: 50%; width: 2px; margin-left: -1px; background: #14202c;}
+.bar span {position: absolute; left: 50%; transform: translateX(-50%); font-size: .98rem; font-weight: 700; line-height: 1.25;}
+.bar b, .bar span {animation: fade .4s ease-out both; animation-delay: calc(var(--order) * .06s + .6s);}
+.names {display: flex; gap: 5%; margin-left: 2.3rem; padding: .3rem 1% 0; font-size: 1rem; line-height: 1.2; text-align: center;}
+.names span {flex: 1;}
+.results {border-collapse: collapse; width: 100%; font-size: 1.12rem; font-variant-numeric: tabular-nums; background: #fff;
+    border-radius: 14px; overflow: hidden; box-shadow: 0 8px 22px rgba(20, 48, 77, .12);}
+.results th {text-align: right; padding: .55rem .9rem; background: #102c49; color: #fff; font-weight: 600;}
+.results td {text-align: right; padding: .45rem .9rem; border-bottom: 1px solid #e1e8ee;}
+.results th.name, .results td.name {text-align: left;}
+.results tr.first td {border-top: 2px solid #9fb0c0;}
+.results tr:hover td {background: #eef5fb;}
+.results td.best, .results tr:hover td.best {font-weight: 700; background: #d5f1e2;}
+.finding {border-radius: 14px; padding: .65rem 1.1rem .75rem; color: #fff; font-size: 1.1rem; line-height: 1.4;
+    background: linear-gradient(160deg, #0a1a2e, #14395e); box-shadow: 0 10px 24px rgba(10, 26, 46, .25);
+    animation: rise .5s ease-out both; animation-delay: calc(var(--order) * .16s + .7s);}
+.finding b {display: block; font-size: 1.75rem; line-height: 1.25; color: #ffd45e;}
+[data-testid=stVegaLiteChart] {animation: fade .7s ease-out both;}
+
+@media (max-height: 800px) {.stage {--size: 186px !important;} .signal i {width: 36px; height: 36px;}}
+@container (max-width: 1230px) {
+    .masthead .chips {display: none;}
+    .stage {--size: 200px; gap: 0 1rem; padding: .8rem 1.1rem 1rem;}
+    .facts {font-size: 1.02rem; gap: .4rem .8rem; padding-left: 0;}
+    .facts strong {font-size: 1.12rem;}
+    .signal {padding: .6rem .8rem;}
+    .signal i {width: 38px; height: 38px;}
+}
+
+@keyframes clear {from {filter: blur(26px) saturate(.15) brightness(1.5); transform: scale(.82);} to {filter: none; transform: none;}}
+@keyframes haze {to {opacity: 0; transform: scale(1.5);}}
+@keyframes leave {from {clip-path: circle(150% at 50% 42%);} to {clip-path: circle(0 at 50% 42%); visibility: hidden;}}
+@keyframes nudge {50% {transform: translateX(6px);}}
+@keyframes sweep {from {transform: translateX(-70%);} to {transform: translateX(80%);}}
+@keyframes rise {from {opacity: 0; transform: translateY(26px);} to {opacity: 1; transform: none;}}
+@keyframes grow {from {transform: scaleX(0);} to {transform: none;}}
+@keyframes up {from {transform: scaleY(0);} to {transform: none;}}
+@keyframes pop {from {opacity: 0; transform: scale(.3) rotate(-12deg);} to {opacity: 1; transform: none;}}
+@keyframes fade {from {opacity: 0;} to {opacity: 1;}}
+@keyframes wipe {from {clip-path: inset(0 0 0 100%);} to {clip-path: inset(0);}}
+@keyframes edge {from {left: 100%;} to {left: 0;}}
+@keyframes lamp {from {background: #1b2a39;} to {background: radial-gradient(circle at 38% 32%, #fff8, transparent 45%), var(--lamp);
+    border-color: var(--lamp); box-shadow: 0 0 24px var(--lamp);}}
+@keyframes breathe {50% {filter: brightness(1.25); opacity: .82;}}
